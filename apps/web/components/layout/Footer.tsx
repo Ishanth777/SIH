@@ -1,6 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
-import { ShieldCheckIcon, BuildingIcon, HeartPulseIcon } from '../icons';
+import { ShieldCheckIcon } from '../icons';
 
 export function Footer() {
   return (
@@ -10,7 +10,7 @@ export function Footer() {
           {/* Col 1: Brand & Mission */}
           <div className="lg:col-span-2 space-y-4">
             <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-lg bg-[#059669] flex items-center justify-center text-white font-bold text-sm shadow-sm">
+              <div className="w-8 h-8 rounded-lg bg-[#0E2150] border border-white/20 flex items-center justify-center text-white font-bold text-sm shadow-sm">
                 BG
               </div>
               <span className="font-heading font-black text-xl tracking-tight text-white">BharatGig</span>
@@ -26,35 +26,55 @@ export function Footer() {
 
           {/* Col 2: Services */}
           <div className="space-y-3">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400 font-heading">
+            <h4 className="text-xs font-bold uppercase tracking-wider text-slate-300 font-heading">
               Services
             </h4>
             <ul className="space-y-2 text-xs text-slate-300">
-              <li><Link href="/services" className="hover:text-emerald-400 transition">Electrician Services</Link></li>
-              <li><Link href="/services" className="hover:text-emerald-400 transition">Plumbing & Sanitary</Link></li>
-              <li><Link href="/services" className="hover:text-emerald-400 transition">Deep Cleaning</Link></li>
-              <li><Link href="/services" className="hover:text-emerald-400 transition">Elder & Patient Care</Link></li>
-              <li><Link href="/booking" className="hover:text-emerald-400 transition">Emergency Dispatch</Link></li>
+              <li>
+                <Link href="/services#ELECTRICIAN" className="hover:text-emerald-400 transition">
+                  Electrician Services
+                </Link>
+              </li>
+              <li>
+                <Link href="/services#PLUMBER" className="hover:text-emerald-400 transition">
+                  Plumbing &amp; Sanitary
+                </Link>
+              </li>
+              <li>
+                <Link href="/services#CLEANER" className="hover:text-emerald-400 transition">
+                  Deep Cleaning
+                </Link>
+              </li>
+              <li>
+                <Link href="/services#CAREGIVER" className="hover:text-emerald-400 transition">
+                  Elder &amp; Patient Care
+                </Link>
+              </li>
+              <li>
+                <Link href="/booking?urgency=EMERGENCY" className="hover:text-emerald-400 transition">
+                  Emergency Dispatch
+                </Link>
+              </li>
             </ul>
           </div>
 
           {/* Col 3: Ecosystem */}
           <div className="space-y-3">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400 font-heading">
+            <h4 className="text-xs font-bold uppercase tracking-wider text-slate-300 font-heading">
               Ecosystem
             </h4>
             <ul className="space-y-2 text-xs text-slate-300">
               <li><Link href="/for-workers" className="hover:text-emerald-400 transition">For Skilled Workers</Link></li>
               <li><Link href="/for-cooperatives" className="hover:text-emerald-400 transition">For Cooperative Societies</Link></li>
               <li><Link href="/how-it-works" className="hover:text-emerald-400 transition">How It Works</Link></li>
-              <li><Link href="/about" className="hover:text-emerald-400 transition">Cooperative Bylaws</Link></li>
+              <li><Link href="/about" className="hover:text-emerald-400 transition">About &amp; Bylaws</Link></li>
               <li><Link href="/login" className="hover:text-emerald-400 transition">Role Switcher / Sign In</Link></li>
             </ul>
           </div>
 
           {/* Col 4: Platform Portals */}
           <div className="space-y-3">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400 font-heading">
+            <h4 className="text-xs font-bold uppercase tracking-wider text-slate-300 font-heading">
               Portals
             </h4>
             <ul className="space-y-2 text-xs text-slate-300">
@@ -68,12 +88,12 @@ export function Footer() {
         </div>
 
         {/* Bottom Credits & Compliance */}
-        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-400 gap-4">
+        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-300 gap-4">
           <p>© {new Date().getFullYear()} BharatGig. Cooperative-owned public digital infrastructure.</p>
           <div className="flex items-center gap-6">
             <span>DPDPA 2023 Compliant</span>
             <span>PostGIS Dispatch</span>
-            <span>0% Middleman Cut</span>
+            <span>0% Customer Fee</span>
           </div>
         </div>
       </div>

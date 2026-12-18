@@ -1,47 +1,63 @@
 'use client';
 
-import { useEffect, useState, useRef } from 'react';
+import { useEffect, useState } from 'react';
 import { io, Socket } from 'socket.io-client';
 
-const SOCKET_URL =
-  process.env.NEXT_PUBLIC_SOCKET_URL ||
-  process.env.NEXT_PUBLIC_API_URL?.replace('/api', '') ||
-  'http://localhost:3000';
+function resolveEventsSocketUrl(): string {
+  const rawBase =
+    process.env.NEXT_PUBLIC_SOCKET_URL ||
+    process.env.NEXT_PUBLIC_API_URL?.replace(/\/api\/?$/, '') ||
+    'http://localhost:3000';
+  const normalized = rawBase.trim().replace(/\/+$/, '');
+  return normalized.endsWith('/events') ? normalized : `${normalized}/events`;
+}
 
-export function useSocket(token?: string) {
-  const socketRef = useRef<Socket | null>(null);
+export interface UseSocketOptions {
+  enabled?: boolean;
+}
+
+export function useSocket(token?: string, options?: UseSocketOptions) {
+  const enabled = options?.enabled ?? true;
+  const [socket, setSocket] = useState<Socket | null>(null);
   const [isConnected, setIsConnected] = useState(false);
 
   useEffect(() => {
-    const socket = io(SOCKET_URL, {
-      auth: { token },
+    if (!enabled) {
+      setSocket(null);
+      setIsConnected(false);
+      return;
+    }
+
+    const socketUrl = resolveEventsSocketUrl();
+    const instance = io(socketUrl, {
+      auth: token ? { token } : undefined,
       transports: ['websocket', 'polling'],
       reconnection: true,
-      reconnectionAttempts: 10,
+      reconnectionAttempts: 5,
       reconnectionDelay: 1000,
       reconnectionDelayMax: 5000,
-      timeout: 10000,
+      timeout: 8000,
     });
 
-    socketRef.current = socket;
+    setSocket(instance);
 
-    socket.on('connect', () => {
-      setIsConnected(true);
-    });
+    const handleConnect = () => setIsConnected(true);
+    const handleDisconnect = () => setIsConnected(false);
+    const handleConnectError = () => setIsConnected(false);
 
-    socket.on('disconnect', () => {
-      setIsConnected(false);
-    });
-
-    socket.on('connect_error', (err: Error) => {
-      console.warn('Socket connect error:', err.message);
-      setIsConnected(false);
-    });
+    instance.on('connect', handleConnect);
+    instance.on('disconnect', handleDisconnect);
+    instance.on('connect_error', handleConnectError);
 
     return () => {
-      socket.disconnect();
+      instance.off('connect', handleConnect);
+      instance.off('disconnect', handleDisconnect);
+      instance.off('connect_error', handleConnectError);
+      instance.disconnect();
+      setSocket(null);
+      setIsConnected(false);
     };
-  }, [token]);
+  }, [token, enabled]);
 
-  return { socket: socketRef.current, isConnected };
+  return { socket, isConnected };
 }

@@ -2,41 +2,83 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { DashboardLayout } from '../../../components/layout/DashboardLayout';
-import { StatusBadge } from '../../../components/common/StatusBadge';
-import { StatCard } from '../../../components/common/StatCard';
-import { DataTable, Column } from '../../../components/common/DataTable';
+import { DashboardLayout } from '@/components/layout/DashboardLayout';
+import { StatusBadge } from '@/components/common/StatusBadge';
+import { StatCard } from '@/components/common/StatCard';
+import { DataTable, Column } from '@/components/common/DataTable';
 import {
   BriefcaseIcon,
   MapPinIcon,
   ClockIcon,
-  ShieldCheckIcon,
   ArrowRightIcon,
   CheckCircleIcon,
   RupeeIcon,
   PlusIcon,
-} from '../../../components/icons';
-import { SERVICE_CATEGORIES, Booking } from '../../../data/mock-data';
-import { getBookings } from '@/data/bookings-store';
+  ZapIcon,
+  WrenchIcon,
+  SparklesIcon,
+  HeartPulseIcon,
+} from '@/components/icons';
+import { SERVICE_CATEGORIES } from '@/data/mock-data';
+import { getBookings, subscribeBookings } from '@/data/bookings-store';
+import { DEFAULT_DEMO_SESSIONS, getSession, subscribeAuth } from '@/data/auth-store';
+import type { AuthSession, BookingRecord, ServiceCategoryCode } from '@/types/platform';
+import { formatINR, getInitials } from '@/lib/format';
+
+const ACTIVE_STATUSES = new Set([
+  'PENDING',
+  'MATCHED',
+  'ACCEPTED',
+  'IN_PROGRESS',
+]);
+
+function renderCategoryIcon(code: ServiceCategoryCode) {
+  switch (code) {
+    case 'ELECTRICIAN':
+      return <ZapIcon className="w-4 h-4" />;
+    case 'PLUMBER':
+      return <WrenchIcon className="w-4 h-4" />;
+    case 'CLEANER':
+      return <SparklesIcon className="w-4 h-4" />;
+    case 'CAREGIVER':
+      return <HeartPulseIcon className="w-4 h-4" />;
+    default:
+      return <BriefcaseIcon className="w-4 h-4" />;
+  }
+}
 
 export default function CustomerDashboardPage() {
-  const [bookings, setBookings] = useState<Booking[]>([]);
+  const [hydrated, setHydrated] = useState(false);
+  const [session, setSession] = useState<AuthSession>(DEFAULT_DEMO_SESSIONS.CUSTOMER);
+  const [bookings, setBookings] = useState<BookingRecord[]>([]);
 
   useEffect(() => {
-    setBookings(getBookings());
-    const handleUpdate = () => setBookings(getBookings());
-    window.addEventListener('coop_booking_updated', handleUpdate);
-    window.addEventListener('storage', handleUpdate);
+    const sync = () => {
+      const currentSession = getSession();
+      setSession(currentSession);
+      const customerId = currentSession.customerId || 'c-101';
+      setBookings(getBookings({ customerId }));
+      setHydrated(true);
+    };
+
+    sync();
+    const unsubBookings = subscribeBookings(sync);
+    const unsubAuth = subscribeAuth(sync);
     return () => {
-      window.removeEventListener('coop_booking_updated', handleUpdate);
-      window.removeEventListener('storage', handleUpdate);
+      unsubBookings();
+      unsubAuth();
     };
   }, []);
 
-  const activeBooking = bookings.find((b) => b.status === 'IN_PROGRESS' || b.status === 'MATCHED');
-  const pastBookings = bookings.filter((b) => b.status === 'COMPLETED');
+  const activeBookings = bookings.filter((b) => ACTIVE_STATUSES.has(b.status));
+  const primaryActive =
+    activeBookings.find((b) => b.status === 'IN_PROGRESS') || activeBookings[0];
+  const completedBookings = bookings.filter((b) => b.status === 'COMPLETED');
+  const totalSettledAmount = completedBookings
+    .filter((b) => b.isPaid)
+    .reduce((acc, b) => acc + b.amount, 0);
 
-  const bookingColumns: Column<Booking>[] = [
+  const bookingColumns: Column<BookingRecord>[] = [
     {
       header: 'Booking ID',
       accessor: (row) => (
@@ -48,7 +90,9 @@ export default function CustomerDashboardPage() {
       accessor: (row) => (
         <div>
           <p className="font-bold text-slate-900">{row.serviceName}</p>
-          <p className="text-[11px] text-slate-500">{row.category} • {row.cooperativeName}</p>
+          <p className="text-[11px] text-slate-600">
+            {row.categoryLabel} • {row.cooperativeName}
+          </p>
         </div>
       ),
     },
@@ -57,22 +101,26 @@ export default function CustomerDashboardPage() {
       accessor: (row) => (
         <div className="flex items-center gap-2">
           <div className="w-6 h-6 rounded-full bg-slate-200 text-slate-700 flex items-center justify-center text-[10px] font-bold">
-            {row.workerName?.substring(0, 2) || 'NA'}
+            {row.workerName ? getInitials(row.workerName) : 'NA'}
           </div>
-          <span className="font-medium text-slate-800">{row.workerName || 'Awaiting Match'}</span>
+          <span className="font-medium text-slate-800">
+            {row.workerName || 'Awaiting Match'}
+          </span>
         </div>
       ),
     },
     {
       header: 'Date & Time',
       accessor: (row) => (
-        <span className="text-slate-600">{row.scheduledDate}, {row.scheduledTime}</span>
+        <span className="text-slate-600">
+          {row.scheduledDate}, {row.scheduledTime}
+        </span>
       ),
     },
     {
       header: 'Amount',
       accessor: (row) => (
-        <span className="font-bold text-slate-900">₹{row.amount}</span>
+        <span className="font-bold text-slate-900">{formatINR(row.amount)}</span>
       ),
     },
     {
@@ -82,20 +130,45 @@ export default function CustomerDashboardPage() {
     {
       header: 'Actions',
       accessor: (row) => (
-        <div className="flex items-center gap-2">
-          <Link
-            href={`/payment/${row.id}`}
-            className="text-[11px] font-semibold text-[#0E2150] hover:underline"
-          >
-            Invoice
-          </Link>
+        <div className="flex items-center gap-2.5 flex-wrap">
+          {row.status === 'PENDING' && (
+            <Link
+              href={`/request/${row.id}/matching`}
+              className="text-[11px] font-bold text-[#0E2150] hover:underline"
+            >
+              Matching
+            </Link>
+          )}
+          {(row.status === 'MATCHED' ||
+            row.status === 'ACCEPTED' ||
+            row.status === 'IN_PROGRESS') && (
+            <Link
+              href={`/job-tracking/${row.id}`}
+              className="px-2 py-0.5 rounded bg-[#059669] text-white text-[11px] font-bold hover:bg-[#047857]"
+            >
+              Track GPS
+            </Link>
+          )}
           {row.status === 'COMPLETED' && (
             <Link
+              href={`/payment/${row.id}`}
+              className="text-[11px] font-semibold text-[#0E2150] hover:underline"
+            >
+              {row.isPaid ? 'Receipt' : 'Pay Now'}
+            </Link>
+          )}
+          {row.status === 'COMPLETED' && !row.rating && (
+            <Link
               href={`/feedback/${row.id}`}
-              className="text-[11px] font-semibold text-[#059669] hover:underline"
+              className="text-[11px] font-semibold text-[#047857] hover:underline"
             >
               Rate
             </Link>
+          )}
+          {row.status === 'COMPLETED' && typeof row.rating === 'number' && (
+            <span className="text-[11px] font-bold text-amber-700">
+              ★ {row.rating}/5
+            </span>
           )}
         </div>
       ),
@@ -105,97 +178,126 @@ export default function CustomerDashboardPage() {
   return (
     <DashboardLayout
       role="CUSTOMER"
-      userName="Anup Sharma"
-      userSubtitle="Bellandur, Bangalore"
+      userName={session.name}
+      userSubtitle={session.subtitle}
       title="Household Service Hub"
       subtitle="Manage your home service requests, live artisan tracking, and cooperative receipts."
       actions={
         <Link
           href="/booking"
-          className="px-4 py-2 rounded-lg bg-[#059669] hover:bg-[#047857] text-white text-xs font-bold shadow-xs transition flex items-center gap-1.5"
+          className="px-4 py-2 rounded-lg bg-[#059669] hover:bg-[#047857] text-white text-xs font-bold shadow-sm transition flex items-center gap-1.5"
         >
           <PlusIcon className="w-4 h-4" />
           <span>Book New Service</span>
         </Link>
       }
     >
-      {/* 1. Quick Stats */}
+      {/* Quick Stats */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
         <StatCard
           label="Active Dispatches"
-          value={activeBooking ? '1 In Progress' : '0 Active'}
+          value={
+            hydrated
+              ? activeBookings.length > 0
+                ? `${activeBookings.length} Active`
+                : '0 Active'
+              : '—'
+          }
           subtext="PostGIS real-time tracking"
           icon={<ClockIcon className="w-5 h-5 text-amber-600" />}
         />
         <StatCard
           label="Completed Services"
-          value={pastBookings.length}
+          value={hydrated ? completedBookings.length : '—'}
           subtext="100% verified guild completions"
           icon={<CheckCircleIcon className="w-5 h-5 text-emerald-600" />}
         />
         <StatCard
           label="Direct Artisan Payouts"
-          value={`₹${pastBookings.reduce((acc, b) => acc + b.amount, 0)}`}
-          subtext="0% middleman platform fee"
+          value={hydrated ? formatINR(totalSettledAmount) : '—'}
+          subtext="₹0 middleman platform fee"
           icon={<RupeeIcon className="w-5 h-5 text-[#0E2150]" />}
         />
       </div>
 
-      {/* 2. Active Ongoing Service Card */}
-      {activeBooking && (
+      {/* Active Ongoing Service Card */}
+      {hydrated && primaryActive && (
         <div className="bg-gradient-to-r from-emerald-950 via-[#0E2150] to-[#081435] rounded-xl p-6 text-white shadow-sm space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-emerald-500/20 pb-4">
             <div className="flex items-center gap-3">
               <div className="w-3 h-3 rounded-full bg-emerald-400 animate-ping" />
               <div>
                 <span className="text-[10px] uppercase font-bold tracking-wider text-emerald-400">
-                  Active Dispatch • {activeBooking.id}
+                  Active Dispatch • {primaryActive.id}
+                  {activeBookings.length > 1
+                    ? ` (+${activeBookings.length - 1} more active)`
+                    : ''}
                 </span>
-                <h3 className="font-heading font-bold text-lg text-white mt-0.5">
-                  {activeBooking.serviceName}
-                </h3>
+                <h2 className="font-heading font-bold text-lg text-white mt-0.5">
+                  {primaryActive.serviceName}
+                </h2>
               </div>
             </div>
-            <StatusBadge status={activeBooking.status} />
+            <StatusBadge status={primaryActive.status} />
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs text-slate-300">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs text-slate-200">
             <div className="flex items-center gap-2">
               <BriefcaseIcon className="w-4 h-4 text-emerald-400 shrink-0" />
-              <span>Assigned Artisan: <strong className="text-white">{activeBooking.workerName}</strong></span>
+              <span>
+                Assigned Artisan:{' '}
+                <strong className="text-white">
+                  {primaryActive.workerName || 'Awaiting Cooperative Match'}
+                </strong>
+              </span>
             </div>
             <div className="flex items-center gap-2">
               <MapPinIcon className="w-4 h-4 text-emerald-400 shrink-0" />
-              <span className="truncate">{activeBooking.address}</span>
+              <span className="truncate">{primaryActive.address}</span>
             </div>
             <div className="flex items-center gap-2">
               <RupeeIcon className="w-4 h-4 text-emerald-400 shrink-0" />
-              <span>Standard Cost: <strong className="text-white">₹{activeBooking.amount}</strong></span>
+              <span>
+                Standard Cost:{' '}
+                <strong className="text-white">{formatINR(primaryActive.amount)}</strong>
+              </span>
             </div>
           </div>
 
-          <div className="pt-2 flex items-center justify-between">
+          <div className="pt-2 flex flex-wrap items-center justify-between gap-3">
             <span className="text-[11px] text-emerald-300">
-              Cooperative Society: {activeBooking.cooperativeName}
+              Cooperative Society: {primaryActive.cooperativeName}
             </span>
             <div className="flex items-center gap-3">
-              <Link
-                href={`/job-tracking/${activeBooking.id}`}
-                className="px-4 py-2 rounded-lg bg-[#059669] hover:bg-[#047857] text-white font-bold text-xs shadow-sm transition flex items-center gap-1.5"
-              >
-                <span>Live GPS Tracking</span>
-                <ArrowRightIcon className="w-3.5 h-3.5" />
-              </Link>
+              {primaryActive.status === 'PENDING' ? (
+                <Link
+                  href={`/request/${primaryActive.id}/matching`}
+                  className="px-4 py-2 rounded-lg bg-[#059669] hover:bg-[#047857] text-white font-bold text-xs shadow-sm transition flex items-center gap-1.5"
+                >
+                  <span>Open Matching Room</span>
+                  <ArrowRightIcon className="w-3.5 h-3.5" />
+                </Link>
+              ) : (
+                <Link
+                  href={`/job-tracking/${primaryActive.id}`}
+                  className="px-4 py-2 rounded-lg bg-[#059669] hover:bg-[#047857] text-white font-bold text-xs shadow-sm transition flex items-center gap-1.5"
+                >
+                  <span>Live GPS Tracking</span>
+                  <ArrowRightIcon className="w-3.5 h-3.5" />
+                </Link>
+              )}
             </div>
           </div>
         </div>
       )}
 
-      {/* 3. Quick Re-Book Trade Grid */}
+      {/* Quick Re-Book Trade Grid */}
       <div className="space-y-3">
         <div className="flex items-center justify-between">
-          <h3 className="font-heading font-bold text-base text-[#0E2150]">Quick Trade Dispatch</h3>
-          <Link href="/services" className="text-xs font-semibold text-[#059669] hover:underline">
+          <h3 className="font-heading font-bold text-base text-[#0E2150]">
+            Quick Trade Dispatch
+          </h3>
+          <Link href="/services" className="text-xs font-semibold text-[#047857] hover:underline">
             View All Categories
           </Link>
         </div>
@@ -205,30 +307,39 @@ export default function CustomerDashboardPage() {
             <Link
               key={cat.id}
               href={`/booking?category=${cat.code}`}
-              className="p-4 rounded-xl bg-white border border-slate-200 hover:border-[#0E2150] transition group space-y-2 shadow-xs"
+              className="p-4 rounded-xl bg-white border border-slate-200 hover:border-[#0E2150] transition group space-y-2 shadow-sm"
             >
               <div className="w-8 h-8 rounded-lg bg-slate-100 group-hover:bg-[#0E2150] group-hover:text-white flex items-center justify-center text-[#0E2150] transition">
-                <BriefcaseIcon className="w-4 h-4" />
+                {renderCategoryIcon(cat.code)}
               </div>
               <div>
                 <p className="font-heading font-bold text-xs text-slate-900 group-hover:text-[#0E2150]">
                   {cat.name}
                 </p>
-                <p className="text-[10px] text-slate-500">₹{cat.baseRateMin} - ₹{cat.baseRateMax}</p>
+                <p className="text-[10px] text-slate-600">
+                  {formatINR(cat.baseRateMin)} – {formatINR(cat.baseRateMax)}/hr
+                </p>
               </div>
             </Link>
           ))}
         </div>
       </div>
 
-      {/* 4. Booking History DataTable */}
-      <DataTable
-        title="Service Booking History"
-        subtitle="Transparent ledger of all past cooperative services."
-        columns={bookingColumns}
-        data={bookings}
-        searchPlaceholder="Search by booking ID, trade, or artisan..."
-      />
+      {/* Booking History DataTable */}
+      {!hydrated ? (
+        <div className="h-64 rounded-xl bg-slate-200 animate-pulse" />
+      ) : (
+        <DataTable
+          title="Service Booking History"
+          subtitle="Transparent ledger of all your household cooperative services."
+          columns={bookingColumns}
+          data={bookings}
+          searchValue={(row) =>
+            `${row.id} ${row.serviceName} ${row.categoryLabel} ${row.workerName || ''} ${row.status}`
+          }
+          searchPlaceholder="Search by booking ID, trade, or artisan..."
+        />
+      )}
     </DashboardLayout>
   );
 }

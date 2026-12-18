@@ -1,15 +1,62 @@
-export type Role = 'CUSTOMER' | 'WORKER' | 'SOCIETY_ADMIN' | 'FEDERATION_ADMIN' | 'SUPER_ADMIN';
+export type Role =
+  | 'CUSTOMER'
+  | 'WORKER'
+  | 'SOCIETY_ADMIN'
+  | 'FEDERATION_ADMIN'
+  | 'SUPER_ADMIN';
 
-export type JobStatus = 'PENDING' | 'MATCHED' | 'ACCEPTED' | 'IN_PROGRESS' | 'COMPLETED' | 'CANCELLED';
+export type ServiceCategoryCode =
+  | 'ELECTRICIAN'
+  | 'PLUMBER'
+  | 'CLEANER'
+  | 'CAREGIVER';
 
-export type VerificationStatus = 'VERIFIED' | 'UNDER_REVIEW' | 'PENDING' | 'REJECTED';
+export type RequestType = 'SCHEDULED' | 'EMERGENCY';
 
-export type DisputeStatus = 'OPEN' | 'IN_REVIEW' | 'RESOLVED' | 'ESCALATED';
+export type JobStatus =
+  | 'PENDING'
+  | 'MATCHED'
+  | 'ACCEPTED'
+  | 'IN_PROGRESS'
+  | 'COMPLETED'
+  | 'CANCELLED'
+  | 'DISPUTED';
 
-export interface ServiceCategory {
+export type VerificationStatus =
+  | 'PENDING'
+  | 'UNDER_REVIEW'
+  | 'VERIFIED'
+  | 'REJECTED';
+
+export type DisputeStatus =
+  | 'OPEN'
+  | 'UNDER_REVIEW'
+  | 'RESOLVED'
+  | 'ESCALATED';
+
+export type DisputeType = 'RATING' | 'PAYMENT' | 'SERVICE_QUALITY';
+
+export type DisputeResolutionAction =
+  | 'REFUND_CUSTOMER'
+  | 'RE_SERVICE'
+  | 'DISMISS'
+  | 'ESCALATE';
+
+export type PaymentStatus =
+  | 'PENDING'
+  | 'PROCESSING'
+  | 'COMPLETED'
+  | 'FAILED'
+  | 'REFUNDED';
+
+export type PaymentMethod = 'UPI' | 'CASH' | 'CARD';
+
+export type WelfareEnrollmentStatus = 'ACTIVE' | 'EXPIRED' | 'CANCELLED';
+
+export interface ServiceCategoryItem {
   id: string;
   name: string;
-  code: string;
+  code: ServiceCategoryCode;
   description: string;
   baseRateMin: number;
   baseRateMax: number;
@@ -24,10 +71,13 @@ export interface WorkerProfile {
   fullName: string;
   phone: string;
   category: string;
+  categoryCode: ServiceCategoryCode;
+  nsqfLevel: string;
   cooperativeId: string;
   cooperativeName: string;
   federationId: string;
   verificationStatus: VerificationStatus;
+  rejectionReason?: string;
   isAvailable: boolean;
   rating: number;
   reviewCount: number;
@@ -35,10 +85,11 @@ export interface WorkerProfile {
   monthlyEarnings: number;
   welfareEnrolled: boolean;
   kycDocUrl?: string;
+  aadhaarConsentId?: string;
   joinedDate: string;
 }
 
-export interface CooperativeSociety {
+export interface SocietyRecord {
   id: string;
   name: string;
   registrationNumber: string;
@@ -52,9 +103,12 @@ export interface CooperativeSociety {
   monthlyRevenue: number;
   openDisputes: number;
   verifiedRate: number;
+  reserveBalance: number;
 }
 
-export interface Federation {
+export type CooperativeSociety = SocietyRecord;
+
+export interface FederationSummary {
   id: string;
   name: string;
   state: string;
@@ -65,8 +119,11 @@ export interface Federation {
   complianceScore: number;
 }
 
-export interface Booking {
+export type Federation = FederationSummary;
+
+export interface BookingRecord {
   id: string;
+  requestId?: string;
   customerId: string;
   customerName: string;
   customerPhone: string;
@@ -74,34 +131,53 @@ export interface Booking {
   workerName?: string;
   serviceId: string;
   serviceName: string;
-  category: string;
+  category: ServiceCategoryCode;
+  categoryLabel: string;
   cooperativeId: string;
   cooperativeName: string;
   status: JobStatus;
-  urgency: 'SCHEDULED' | 'EMERGENCY';
+  urgency: RequestType;
   address: string;
+  latitude?: number;
+  longitude?: number;
   scheduledDate: string;
   scheduledTime: string;
+  estimatedHours?: number;
   amount: number;
+  platformFee: number;
+  welfareReserveAmount: number;
   isPaid: boolean;
-  paymentMethod: 'UPI' | 'CASH' | 'CARD';
+  paymentStatus: PaymentStatus;
+  paymentMethod: PaymentMethod;
+  paymentId?: string;
+  paidAt?: string;
   rating?: number;
   feedback?: string;
+  ratedAt?: string;
+  notes?: string;
   createdAt: string;
 }
+
+export type Booking = BookingRecord;
 
 export interface DisputeRecord {
   id: string;
   jobId: string;
+  type: DisputeType;
+  customerId?: string;
   customerName: string;
+  workerId?: string;
   workerName: string;
   serviceName: string;
+  cooperativeId: string;
   cooperativeName: string;
   reason: string;
   amountInDispute: number;
   status: DisputeStatus;
   filedDate: string;
+  resolutionAction?: DisputeResolutionAction;
   resolutionNotes?: string;
+  resolvedAt?: string;
 }
 
 export interface WelfareScheme {
@@ -113,4 +189,37 @@ export interface WelfareScheme {
   govtContribution: string;
   eligibility: string;
   enrolledWorkers: number;
+  isActive: boolean;
+}
+
+export interface WelfareEnrollmentRecord {
+  id: string;
+  workerId: string;
+  schemeId: string;
+  status: WelfareEnrollmentStatus;
+  enrolledAt: string;
+  certificateId: string;
+}
+
+export interface AuthSession {
+  userId: string;
+  role: Role;
+  name: string;
+  phone: string;
+  subtitle: string;
+  customerId?: string;
+  workerId?: string;
+  cooperativeId?: string;
+  cooperativeName?: string;
+  federationId?: string;
+  accessToken?: string;
+  dpdpaConsentAccepted?: boolean;
+  loggedInAt: string;
+}
+
+export interface ApiErrorResponse {
+  statusCode: number;
+  message: string;
+  errorCode: string;
+  correlationId?: string;
 }

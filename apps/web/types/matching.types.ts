@@ -1,24 +1,21 @@
-export type ServiceCategory = 'ELECTRICIAN' | 'PLUMBER' | 'CLEANER' | 'CAREGIVER';
+import type {
+  JobStatus,
+  RequestType,
+  ServiceCategoryCode,
+} from './platform';
 
-export type RequestType = 'SCHEDULED' | 'EMERGENCY';
-
-export type JobStatus = 
-  | 'PENDING' 
-  | 'MATCHED' 
-  | 'ACCEPTED' 
-  | 'IN_PROGRESS' 
-  | 'COMPLETED' 
-  | 'CANCELLED' 
-  | 'DISPUTED';
+export type { JobStatus, RequestType, ServiceCategoryCode };
+export type ServiceCategory = ServiceCategoryCode;
 
 export interface ServiceCatalogItem {
   id: string;
-  category: ServiceCategory;
+  category: ServiceCategoryCode;
   name: string;
   description: string | null;
   baseRateMin: number;
   baseRateMax: number;
   unit: string;
+  typicalDuration?: string;
 }
 
 export interface CreateServiceRequestPayload {
@@ -51,5 +48,41 @@ export interface ServiceRequestResponse {
     id: string;
     status: JobStatus;
     workerId?: string;
+    workerName?: string;
   };
+}
+
+export interface SocketJobStatusPayload {
+  jobId: string;
+  status: JobStatus;
+  workerId?: string;
+  workerName?: string;
+}
+
+export interface SocketBookingStatusPayload {
+  jobId: string;
+  status: JobStatus;
+}
+
+export interface CandidateWorker {
+  id: string;
+  name: string;
+  avatar: string;
+  trade: string;
+  categoryCode: ServiceCategoryCode;
+  society: string;
+  cooperativeId: string;
+  experienceYears: number;
+  rating: number;
+  totalJobs: number;
+  distanceKm: number;
+  etaMinutes: number;
+  nsqfLevel: string;
+  hourlyRate: number;
+  proximityScore: number;
+  ratingScore: number;
+  skillScore: number;
+  rotationBiasScore: number;
+  totalScore: number;
+  rationale: string;
 }

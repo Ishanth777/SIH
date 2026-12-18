@@ -35,6 +35,33 @@ const TRANSLATIONS: Record<SupportedLanguage, Record<string, string>> = {
     'nav.signIn': 'Sign In',
     'nav.bookService': 'Book Service',
     'nav.roleSwitcher': 'Role Switcher',
+    'nav.navigation': 'Navigation',
+    'nav.overview': 'Overview',
+    'nav.exploreBook': 'Explore & Book',
+    'nav.myBookings': 'My Bookings',
+    'nav.invoices': 'Invoices & Receipts',
+    'nav.support': 'Support & Help',
+    'nav.artisanHub': 'Artisan Hub',
+    'nav.availableJobs': 'Available Jobs',
+    'nav.earnings': 'Earnings & Payouts',
+    'nav.welfare': 'Welfare Schemes',
+    'nav.kycProfile': 'KYC & Profile',
+    'nav.branchDashboard': 'Branch Dashboard',
+    'nav.artisansGuild': 'Artisans & Guild',
+    'nav.disputeDesk': 'Dispute Desk',
+    'nav.aiForecast': 'AI Demand Forecast',
+    'nav.welfareFund': 'Welfare & Fund',
+    'nav.apexGovernance': 'Apex Governance',
+    'nav.kycVerification': 'KYC Verification',
+    'nav.memberSocieties': 'Member Societies',
+    'nav.stateAnalytics': 'State Analytics',
+    'nav.platformMatrix': 'Platform Matrix',
+    'nav.federationRegistry': 'Federation Registry',
+    'nav.systemLogs': 'System Logs & RLS',
+    'nav.publicHome': 'Public Home',
+    'sidebar.portalSubtitle': 'Cooperative Portal',
+    'sidebar.aiTitle': 'Sahayak AI Matcher',
+    'sidebar.switchRole': 'Switch Role / Portal',
     'role.customer': 'Household Member',
     'role.worker': 'Guild Artisan',
     'role.society': 'Society Admin',
@@ -59,8 +86,10 @@ const TRANSLATIONS: Record<SupportedLanguage, Record<string, string>> = {
     'why.card1.desc': 'Zero aggregator commission. 100% of the customer payment goes to the artisan and cooperative welfare fund.',
     'why.card2.title': 'Govt NSQF Certified',
     'why.card2.desc': 'Every worker is verified by their local Labour Society and certified under Skill India Digital NSQF standards.',
-    'why.card3.title': 'Social Security & Insurance',
-    'why.card3.desc': 'Automatic enrollment in accident coverage, healthcare benefits, and pension funds via cooperative federation.',
+    'why.card3.title': 'Democratic Guild Governance',
+    'why.card3.desc': 'Owned by registered cooperative societies under state federation oversight—no opaque corporate deactivation.',
+    'why.card4.title': 'Social Security & Insurance',
+    'why.card4.desc': 'Every job funds PMSBY accident insurance, family medical cover, and NSDC skill upgrades.',
     'cta.title': 'Ready to experience trusted, fair trade services?',
     'cta.desc': 'Book a verified technician in under 2 minutes or register your society with the state federation.',
     'cta.bookNow': 'Book Now',
@@ -74,6 +103,22 @@ const TRANSLATIONS: Record<SupportedLanguage, Record<string, string>> = {
     'matching.dispatch': 'Dispatch Artisan',
     'matching.verifiedArtisan': 'Verified Cooperative Member',
     'status.verifiedSession': 'Cooperative Verified Session',
+    'status.pending': 'Pending',
+    'status.underReview': 'Under Review',
+    'status.inProgress': 'In Progress',
+    'status.completed': 'Completed',
+    'status.resolved': 'Resolved',
+    'status.verified': 'Verified',
+    'status.rejected': 'Rejected',
+    'service.electrician': 'Electrician',
+    'service.plumber': 'Plumber',
+    'service.cleaner': 'Deep Cleaner',
+    'service.caregiver': 'Elder & Patient Caregiver',
+    'table.searchPlaceholder': 'Search records...',
+    'table.noRecords': 'No records found',
+    'table.noRecordsDesc': 'There are no items matching your criteria.',
+    'table.prevPage': 'Previous page',
+    'table.nextPage': 'Next page',
     'chat.placeholder': 'Describe the service you need (e.g., "Leaking pipe in kitchen" or "Electrician for circuit breaker")...',
     'chat.send': 'Send',
     'chat.assistantGreeting': 'Namaste! I am Sahayak AI. Tell me what trade or repair service you need, and I will analyze your request using deterministic scoring to match the best cooperative artisan.',
@@ -90,6 +135,33 @@ const TRANSLATIONS: Record<SupportedLanguage, Record<string, string>> = {
     'nav.signIn': 'लॉग इन करें',
     'nav.bookService': 'कारीगर बुक करें',
     'nav.roleSwitcher': 'भूमिका बदलें',
+    'nav.navigation': 'नेविगेशन',
+    'nav.overview': 'अवलोकन',
+    'nav.exploreBook': 'खोजें और बुक करें',
+    'nav.myBookings': 'मेरी बुकिंग',
+    'nav.invoices': 'चालान और रसीदें',
+    'nav.support': 'सहायता और मदद',
+    'nav.artisanHub': 'कारीगर केंद्र',
+    'nav.availableJobs': 'उपलब्ध कार्य',
+    'nav.earnings': 'आय और भुगतान',
+    'nav.welfare': 'कल्याण योजनाएं',
+    'nav.kycProfile': 'केवाईसी और प्रोफ़ाइल',
+    'nav.branchDashboard': 'शाखा डैशबोर्ड',
+    'nav.artisansGuild': 'कारीगर और गिल्ड',
+    'nav.disputeDesk': 'विवाद निवारण डेस्क',
+    'nav.aiForecast': 'AI मांग पूर्वानुमान',
+    'nav.welfareFund': 'कल्याण और कोष',
+    'nav.apexGovernance': 'शीर्ष शासन',
+    'nav.kycVerification': 'केवाईसी सत्यापन',
+    'nav.memberSocieties': 'सदस्य समितियां',
+    'nav.stateAnalytics': 'राज्य विश्लेषण',
+    'nav.platformMatrix': 'प्लेटफ़ॉर्म मैट्रिक्स',
+    'nav.federationRegistry': 'महासंघ रजिस्ट्री',
+    'nav.systemLogs': 'सिस्टम लॉग और RLS',
+    'nav.publicHome': 'सार्वजनिक होम',
+    'sidebar.portalSubtitle': 'सहकारी पोर्टल',
+    'sidebar.aiTitle': 'सहायक AI मैचर',
+    'sidebar.switchRole': 'भूमिका / पोर्टल बदलें',
     'role.customer': 'परिवार / उपभोक्ता',
     'role.worker': 'प्रमाणित कारीगर',
     'role.society': 'सोसायटी प्रशासक',
@@ -114,21 +186,39 @@ const TRANSLATIONS: Record<SupportedLanguage, Record<string, string>> = {
     'why.card1.desc': 'शून्य कमीशन। ग्राहक भुगतान का 100% सीधा कारीगर और सहकारी कल्याण कोष में जाता है।',
     'why.card2.title': 'सरकारी NSQF प्रमाणित',
     'why.card2.desc': 'प्रत्येक कारीगर स्थानीय श्रम समिति द्वारा सत्यापित और स्किल इंडिया डिजिटल NSQF मानकों के तहत प्रमाणित है।',
-    'why.card3.title': 'सामाजिक सुरक्षा और बीमा',
-    'why.card3.desc': 'सहकारी महासंघ के माध्यम से दुर्घटना बीमा, स्वास्थ्य लाभ और पेंशन निधि में स्वतः नामांकन।',
+    'why.card3.title': 'लोकतांत्रिक गिल्ड शासन',
+    'why.card3.desc': 'राज्य महासंघ की निगरानी में पंजीकृत सहकारी समितियों के स्वामित्व में — कोई मनमाना निष्क्रियकरण नहीं।',
+    'why.card4.title': 'सामाजिक सुरक्षा और बीमा',
+    'why.card4.desc': 'प्रत्येक कार्य से PMSBY दुर्घटना बीमा, पारिवारिक चिकित्सा कवर और NSDC कौशल उन्नयन कोष में योगदान होता है।',
     'cta.title': 'क्या आप विश्वसनीय सहकारी सेवा अनुभव के लिए तैयार हैं?',
     'cta.desc': '2 मिनट में सत्यापित तकनीशियन बुक करें या अपनी समिति को राज्य महासंघ से पंजीकृत करें।',
     'cta.bookNow': 'अभी बुक करें',
     'cta.register': 'समिति पंजीकृत करें',
     'matching.aiTitle': 'सहायक AI — कारीगर अनुशंसा और सलाहकार',
     'matching.deterministicBadge': 'पारदर्शी स्कोरिंग प्रणाली',
-    'matching.proximity': 'भौगोलिक निकटता (40%)',
-    'matching.rating': 'सहकारी अनुभव और रेटिंग (25%)',
-    'matching.certification': 'NSQF कौशल प्रमाणीकरण (20%)',
-    'matching.rotation': 'समान अवसर रोटेशन पूर्वाग्रह (15%)',
+    'matching.proximity': 'भौगोलिक निकटता',
+    'matching.rating': 'सहकारी अनुभव और रेटिंग',
+    'matching.certification': 'NSQF कौशल प्रमाणीकरण',
+    'matching.rotation': 'समान अवसर रोटेशन',
     'matching.dispatch': 'कारीगर को भेजें',
     'matching.verifiedArtisan': 'सत्यापित सहकारी सदस्य',
     'status.verifiedSession': 'सहकारी सत्यापित सत्र',
+    'status.pending': 'लंबित',
+    'status.underReview': 'समीक्षाधीन',
+    'status.inProgress': 'प्रगति पर',
+    'status.completed': 'पूर्ण',
+    'status.resolved': 'सुलझाया गया',
+    'status.verified': 'सत्यापित',
+    'status.rejected': 'अस्वीकृत',
+    'service.electrician': 'इलेक्ट्रीशियन',
+    'service.plumber': 'प्लंबर',
+    'service.cleaner': 'डीप क्लीनर',
+    'service.caregiver': 'बुजुर्ग और रोगी देखभालकर्ता',
+    'table.searchPlaceholder': 'रिकॉर्ड खोजें...',
+    'table.noRecords': 'कोई रिकॉर्ड नहीं मिला',
+    'table.noRecordsDesc': 'आपके मानदंडों से मेल खाने वाला कोई विवरण नहीं है।',
+    'table.prevPage': 'पिछला पृष्ठ',
+    'table.nextPage': 'अगला पृष्ठ',
     'chat.placeholder': 'अपनी ज़रूरत बताएं (उदा. "रसोई में पाइप लीक हो रहा है" या "बिजली का शॉर्ट सर्किट ठीक करना है")...',
     'chat.send': 'भेजें',
     'chat.assistantGreeting': 'नमस्ते! मैं सहायक AI हूँ। मुझे बताएं कि आपको किस कार्य या मरम्मत की आवश्यकता है, और मैं पारदर्शी स्कोरिंग के आधार पर सर्वश्रेष्ठ सहकारी कारीगर की अनुशंसा करूँगा।',
@@ -145,6 +235,33 @@ const TRANSLATIONS: Record<SupportedLanguage, Record<string, string>> = {
     'nav.signIn': 'ಲಾಗಿನ್ ಮಾಡಿ',
     'nav.bookService': 'ಸೇವೆ ಬುಕ್ ಮಾಡಿ',
     'nav.roleSwitcher': 'ಪಾತ್ರ ಬದಲಾಯಿಸಿ',
+    'nav.navigation': 'ನ್ಯಾವಿಗೇಷನ್',
+    'nav.overview': 'ಅವಲೋಕನ',
+    'nav.exploreBook': 'ಹುಡುಕಿ ಮತ್ತು ಬುಕ್ ಮಾಡಿ',
+    'nav.myBookings': 'ನನ್ನ ಬುಕಿಂಗ್‌ಗಳು',
+    'nav.invoices': 'ರಶೀದಿಗಳು ಮತ್ತು ಪಾವತಿ',
+    'nav.support': 'ಸಹಾಯ ಮತ್ತು ಬೆಂಬಲ',
+    'nav.artisanHub': 'ಕುಶಲಕರ್ಮಿ ಕೇಂದ್ರ',
+    'nav.availableJobs': 'ಲಭ್ಯವಿರುವ ಕೆಲಸಗಳು',
+    'nav.earnings': 'ಗಳಿಕೆ ಮತ್ತು ಪಾವತಿ',
+    'nav.welfare': 'ಕಲ್ಯಾಣ ಯೋಜನೆಗಳು',
+    'nav.kycProfile': 'ಕೆವೈಸಿ ಮತ್ತು ಪ್ರೊಫೈಲ್',
+    'nav.branchDashboard': 'ಶಾಖೆಯ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್',
+    'nav.artisansGuild': 'ಕುಶಲಕರ್ಮಿಗಳು ಮತ್ತು ಗಿಲ್ಡ್',
+    'nav.disputeDesk': 'ವಿವಾದ ಪರಿಹಾರ ಡೆಸ್ಕ್',
+    'nav.aiForecast': 'AI ಬೇಡಿಕೆ ಮುನ್ಸೂಚನೆ',
+    'nav.welfareFund': 'ಕಲ್ಯಾಣ ಮತ್ತು ನಿಧಿ',
+    'nav.apexGovernance': 'ಶಿಖರ ಆಡಳಿತ',
+    'nav.kycVerification': 'ಕೆವೈಸಿ ಪರಿಶೀಲನೆ',
+    'nav.memberSocieties': 'ಸದಸ್ಯ ಸಂಘಗಳು',
+    'nav.stateAnalytics': 'ರಾಜ್ಯ ವಿಶ್ಲೇಷಣೆ',
+    'nav.platformMatrix': 'ಪ್ಲಾಟ್‌ಫಾರ್ಮ್ ಮ್ಯಾಟ್ರಿಕ್ಸ್',
+    'nav.federationRegistry': 'ಒಕ್ಕೂಟದ ನೋಂದಣಿ',
+    'nav.systemLogs': 'ಸಿಸ್ಟಮ್ ಲಾಗ್‌ಗಳು ಮತ್ತು RLS',
+    'nav.publicHome': 'ಸಾರ್ವಜನಿಕ ಮುಖಪುಟ',
+    'sidebar.portalSubtitle': 'ಸಹಕಾರಿ ಪೋರ್ಟಲ್',
+    'sidebar.aiTitle': 'ಸಹಾಯಕ್ AI ಮ್ಯಾಚರ್',
+    'sidebar.switchRole': 'ಪಾತ್ರ / ಪೋರ್ಟಲ್ ಬದಲಾಯಿಸಿ',
     'role.customer': 'ಗ್ರಾಹಕ ಸದಸ್ಯ',
     'role.worker': 'ಶ್ರೇಣಿ ಕುಶಲಕರ್ಮಿ',
     'role.society': 'ಸಂಘದ ಆಡಳಿತಾಧಿಕಾರಿ',
@@ -169,21 +286,39 @@ const TRANSLATIONS: Record<SupportedLanguage, Record<string, string>> = {
     'why.card1.desc': 'ಯಾವುದೇ ಕಮಿಷನ್ ಇಲ್ಲ. ಗ್ರಾಹಕರ ಪಾವತಿಯ 100% ಹಣ ನೇರವಾಗಿ ಕುಶಲಕರ್ಮಿ ಮತ್ತು ಸಹಕಾರಿ ಕಲ್ಯಾಣ ನಿಧಿಗೆ ಹೋಗುತ್ತದೆ.',
     'why.card2.title': 'ಸರ್ಕಾರಿ NSQF ಪ್ರಮಾಣೀಕೃತ',
     'why.card2.desc': 'ಪ್ರತಿಯೊಬ್ಬ ಕೆಲಸಗಾರನು ಸ್ಥಳೀಯ ಕಾರ್ಮಿಕ ಸಂಘದಿಂದ ಪರಿಶೀಲಿಸಲ್ಪಟ್ಟಿದ್ದು, ಸ್ಕಿಲ್ ಇಂಡಿಯಾ ಡಿಜಿಟಲ್ NSQF ಅಡಿಯಲ್ಲಿ ಪ್ರಮಾಣೀಕರಿಸಲ್ಪಟ್ಟಿದ್ದಾನೆ.',
-    'why.card3.title': 'ಸಾಮಾಜಿಕ ಭದ್ರತೆ ಮತ್ತು ವಿಮೆ',
-    'why.card3.desc': 'ಸಹಕಾರಿ ಮಹಾಮಂಡಳದ ಮೂಲಕ ಅಪಘಾತ ವಿಮೆ, ಆರೋಗ್ಯ ಸೌಲಭ್ಯಗಳು ಮತ್ತು ಪಿಂಚಣಿ ನಿಧಿಗಳಲ್ಲಿ ಸ್ವಯಂಚಾಲಿತ ನೋಂದಣಿ.',
+    'why.card3.title': 'ಪ್ರಜಾಸತ್ತಾತ್ಮಕ ಗಿಲ್ಡ್ ಆಡಳಿತ',
+    'why.card3.desc': 'ರಾಜ್ಯ ಒಕ್ಕೂಟದ ಮೇಲ್ವಿಚಾರಣೆಯಲ್ಲಿ ನೋಂದಾಯಿತ ಸಹಕಾರ ಸಂಘಗಳ ಮಾಲೀಕತ್ವ — ಏಕಪಕ್ಷೀಯ ನಿರ್ಬಂಧಗಳಿಲ್ಲ.',
+    'why.card4.title': 'ಸಾಮಾಜಿಕ ಭದ್ರತೆ ಮತ್ತು ವಿಮೆ',
+    'why.card4.desc': 'ಪ್ರತಿ ಕೆಲಸವು PMSBY ಅಪಘಾತ ವಿಮೆ, ಕುಟುಂಬ ವೈದ್ಯಕೀಯ ರಕ್ಷಣೆ ಮತ್ತು NSDC ಕೌಶಲ್ಯ ತರಬೇತಿಗೆ ನೆರವಾಗುತ್ತದೆ.',
     'cta.title': 'ವಿಶ್ವಾಸಾರ್ಹ ಸಹಕಾರಿ ಸೇವೆಯನ್ನು ಪಡೆಯಲು ಸಿದ್ಧರಿದ್ದೀರಾ?',
     'cta.desc': '2 ನಿಮಿಷಗಳಲ್ಲಿ ಪರಿಶೀಲಿತ ತಂತ್ರಜ್ಞರನ್ನು ಬುಕ್ ಮಾಡಿ ಅಥವಾ ನಿಮ್ಮ ಸಂಘವನ್ನು ರಾಜ್ಯ ಮಹಾಮಂಡಳದಲ್ಲಿ ನೋಂದಾಯಿಸಿ.',
     'cta.bookNow': 'ಈಗಲೇ ಬುಕ್ ಮಾಡಿ',
     'cta.register': 'ಸಂಘ ನೋಂದಾಯಿಸಿ',
     'matching.aiTitle': 'ಸಹಾಯಕ್ AI — ಕುಶಲಕರ್ಮಿ ಶಿಫಾರಸು ಮತ್ತು ಸಲಹೆಗಾರ',
     'matching.deterministicBadge': 'ಪಾರದರ್ಶಕ ಸ್ಕೋರಿಂಗ್ ಎಂಜಿನ್',
-    'matching.proximity': 'ಭೌಗೋಳಿಕ ಸಾಮೀಪ್ಯ (40%)',
-    'matching.rating': 'ಅನುಭವ ಮತ್ತು ರೇಟಿಂಗ್ (25%)',
-    'matching.certification': 'NSQF ಪ್ರಮಾಣೀಕರಣ (20%)',
-    'matching.rotation': 'ಸಮಾನ ಅವಕಾಶ ಆವರ್ತನ ಪಕ್ಷಪಾತ (15%)',
+    'matching.proximity': 'ಭೌಗೋಳಿಕ ಸಾಮೀಪ್ಯ',
+    'matching.rating': 'ಅನುಭವ ಮತ್ತು ರೇಟಿಂಗ್',
+    'matching.certification': 'NSQF ಪ್ರಮಾಣೀಕರಣ',
+    'matching.rotation': 'ಸಮಾನ ಅವಕಾಶ ಆವರ್ತನ',
     'matching.dispatch': 'ಕುಶಲಕರ್ಮಿಯನ್ನು ಕಳುಹಿಸಿ',
     'matching.verifiedArtisan': 'ಪರಿಶೀಲಿತ ಸಹಕಾರಿ ಸದಸ್ಯ',
     'status.verifiedSession': 'ಪರಿಶೀಲಿತ ಸಹಕಾರಿ ಅಧಿವೇಶನ',
+    'status.pending': 'ಬಾಕಿ ಇದೆ',
+    'status.underReview': 'ಪರಿಶೀಲನೆಯಲ್ಲಿದೆ',
+    'status.inProgress': 'ಪ್ರಗತಿಯಲ್ಲಿದೆ',
+    'status.completed': 'ಪೂರ್ಣಗೊಂಡಿದೆ',
+    'status.resolved': 'ಪರಿಹರಿಸಲಾಗಿದೆ',
+    'status.verified': 'ಪರಿಶೀಲಿಸಲಾಗಿದೆ',
+    'status.rejected': 'ತಿರಸ್ಕರಿಸಲಾಗಿದೆ',
+    'service.electrician': 'ಎಲೆಕ್ಟ್ರಿಷಿಯನ್',
+    'service.plumber': 'ಪ್ಲಂಬರ್',
+    'service.cleaner': 'ಡೀಪ್ ಕ್ಲೀನರ್',
+    'service.caregiver': 'ಹಿರಿಯರು ಮತ್ತು ರೋಗಿಗಳ ಆರೈಕೆದಾರರು',
+    'table.searchPlaceholder': 'ದಾಖಲೆಗಳನ್ನು ಹುಡುಕಿ...',
+    'table.noRecords': 'ಯಾವುದೇ ದಾಖಲೆಗಳು ಕಂಡುಬಂದಿಲ್ಲ',
+    'table.noRecordsDesc': 'ನಿಮ್ಮ ಮಾನದಂಡಗಳಿಗೆ ಹೊಂದುವ ಯಾವುದೇ ಐಟಂಗಳಿಲ್ಲ.',
+    'table.prevPage': 'ಹಿಂದಿನ ಪುಟ',
+    'table.nextPage': 'ಮುಂದಿನ ಪುಟ',
     'chat.placeholder': 'ನಿಮಗೆ ಅಗತ್ಯವಿರುವ ಸೇವೆಯನ್ನು ವಿವರಿಸಿ (ಉದಾ: "ಅಡುಗೆಮನೆಯಲ್ಲಿ ನೀರಿನ ಪೈಪ್ ಸೋರಿಕೆ")...',
     'chat.send': 'ಕಳುಹಿಸಿ',
     'chat.assistantGreeting': 'ನಮಸ್ಕಾರ! ನಾನು ಸಹಾಯಕ AI. ನಿಮ್ಮ ಅಗತ್ಯವನ್ನು ನನಗೆ ತಿಳಿಸಿ, ಅತ್ಯುತ್ತಮ ಸಹಕಾರಿ ಕುಶಲಕರ್ಮಿಯನ್ನು ನಾನು ನಿಯೋಜಿಸುತ್ತೇನೆ.',
@@ -200,6 +335,33 @@ const TRANSLATIONS: Record<SupportedLanguage, Record<string, string>> = {
     'nav.signIn': 'உள்நுழைக',
     'nav.bookService': 'சேவை முன்பதிவு',
     'nav.roleSwitcher': 'பயனர் பங்கு',
+    'nav.navigation': 'வழிசெலுத்தல்',
+    'nav.overview': 'மேலோட்டம்',
+    'nav.exploreBook': 'தேடி முன்பதிவு செய்க',
+    'nav.myBookings': 'என் முன்பதிவுகள்',
+    'nav.invoices': 'ரசீதுகள் & கட்டணங்கள்',
+    'nav.support': 'உதவி & ஆதரவு',
+    'nav.artisanHub': 'தொழிலாளர் மையம்',
+    'nav.availableJobs': 'கிடைக்கும் பணிகள்',
+    'nav.earnings': 'வருமானம் & ஊதியம்',
+    'nav.welfare': 'நலன்புரி திட்டங்கள்',
+    'nav.kycProfile': 'KYC & சுயவிவரம்',
+    'nav.branchDashboard': 'கிளை டாஷ்போர்டு',
+    'nav.artisansGuild': 'தொழிலாளர்கள் & சங்கம்',
+    'nav.disputeDesk': 'புகார் தீர்வு மையம்',
+    'nav.aiForecast': 'AI தேவை கணிப்பு',
+    'nav.welfareFund': 'நலன் & நிதி',
+    'nav.apexGovernance': 'மாநில ஆளுகை',
+    'nav.kycVerification': 'KYC சரிபார்ப்பு',
+    'nav.memberSocieties': 'உறுப்பினர் சங்கங்கள்',
+    'nav.stateAnalytics': 'மாநில பகுப்பாய்வு',
+    'nav.platformMatrix': 'தள நிலை',
+    'nav.federationRegistry': 'கூட்டமைப்பு பதிவேடு',
+    'nav.systemLogs': 'கணினி பதிவுகள் & RLS',
+    'nav.publicHome': 'பொது முகப்பு',
+    'sidebar.portalSubtitle': 'கூட்டுறவு போர்ட்டல்',
+    'sidebar.aiTitle': 'சஹாயக் AI மேட்சர்',
+    'sidebar.switchRole': 'பங்கு / போர்ட்டல் மாற்று',
     'role.customer': 'வீட்டு உரிமையாளர்',
     'role.worker': 'கூட்டுறவு கலைஞர்',
     'role.society': 'சங்க நிர்வாகி',
@@ -208,7 +370,7 @@ const TRANSLATIONS: Record<SupportedLanguage, Record<string, string>> = {
     'hero.badge': 'கூட்டுறவு உரிமம் பெற்ற டிஜிட்டல் பொது சந்தை',
     'hero.title1': 'தொழிலாளர்களுக்கு நியாயமான ஊதியம்.',
     'hero.title2': 'வீடுகளுக்கு நம்பகமான சேவைகள்.',
-    'hero.desc': 'இடைத்தரகர் கமிஷன்களை ஒழித்து, வீடுகளை நேரடியாக சான்றளிக்கப்பட்ட தொழிலாளர்களுடன் பாரத்கிக் இணைக்கிறது.',
+    'hero.desc': 'இடைத்தரகர் கமிஷன்களை ஒழித்து, வீடுகளை நேரடியாக சான்றளிக்கப்பட்ட கூட்டுறவு தொழிலாளர்களுடன் பாரத்கிக் இணைக்கிறது.',
     'hero.ctaBook': 'சான்றளிக்கப்பட்ட சேவையை முன்பதிவு செய்க',
     'hero.ctaJoin': 'தொழிலாளராக இணைக',
     'stats.payout': 'தொழிலாளர்களுக்கு நேரடி ஊதியம்',
@@ -216,7 +378,7 @@ const TRANSLATIONS: Record<SupportedLanguage, Record<string, string>> = {
     'stats.societies': 'தணிக்கை செய்யப்பட்ட சங்கங்கள்',
     'section.tradesTag': 'அத்தியாவசிய வீட்டுப் பணிகள்',
     'section.tradesTitle': 'பிரபலமான சேவை சங்கங்கள்',
-    'section.viewAll': 'அனைத்து சேவைகளையும் பார்க்க',
+    'section.viewAll': 'அனைத்து 4 சேவைகளையும் பார்க்க',
     'why.tag': 'கூட்டுறவு நன்மைகள்',
     'why.title': 'பாரத்கிக்கை ஏன் தேர்ந்தெடுக்க வேண்டும்?',
     'why.desc': 'மக்களாட்சி கட்டுப்பாடு மற்றும் நியாயமான ஊதிய கொள்கைகளில் இயங்கும் பொது தளம்.',
@@ -224,21 +386,39 @@ const TRANSLATIONS: Record<SupportedLanguage, Record<string, string>> = {
     'why.card1.desc': 'ஜீரோ கமிஷன். முழுத் தொகையும் தொழிலாளிக்கும் கூட்டுறவு நல நிதிக்கும் செல்கிறது.',
     'why.card2.title': 'அரசு NSQF சான்றிதழ்',
     'why.card2.desc': 'ஒவ்வொரு தொழிலாளியும் ஸ்கில் இந்தியா டிஜிட்டல் கீழ் சான்றளிக்கப்பட்டவர்.',
-    'why.card3.title': 'சமூக பாதுகாப்பு & காப்பீடு',
-    'why.card3.desc': 'விபத்துக் காப்பீடு மற்றும் சுகாதார நலன்களில் நேரடி பதிவு.',
+    'why.card3.title': 'மக்களாட்சி சங்க ஆளுகை',
+    'why.card3.desc': 'மாநில கூட்டமைப்பு மேற்பார்வையில் பதிவுசெய்யப்பட்ட கூட்டுறவு சங்கங்களால் நிர்வகிக்கப்படுகிறது.',
+    'why.card4.title': 'சமூக பாதுகாப்பு & காப்பீடு',
+    'why.card4.desc': 'ஒவ்வொரு பணியும் PMSBY விபத்துக் காப்பீடு, குடும்ப மருத்துவ உதவி மற்றும் NSDC திறன் மேம்பாட்டிற்கு உதவுகிறது.',
     'cta.title': 'நம்பகமான கூட்டுறவு சேவைகளைப் பெறத் தயாரா?',
     'cta.desc': '2 நிமிடங்களில் சரிபார்க்கப்பட்ட தொழிலாளரை முன்பதிவு செய்யுங்கள்.',
     'cta.bookNow': 'இப்போதே முன்பதிவு செய்க',
     'cta.register': 'சங்கத்தைப் பதிவு செய்க',
     'matching.aiTitle': 'சஹாயக் AI — தொழிலாளர் பரிந்துரை அமைப்பு',
     'matching.deterministicBadge': 'வெளிப்படையான மதிப்பீட்டு முறை',
-    'matching.proximity': 'புவியியல் அருகாமை (40%)',
-    'matching.rating': 'தரம் மற்றும் மதிப்பீடு (25%)',
-    'matching.certification': 'NSQF திறன் சான்றிதழ் (20%)',
-    'matching.rotation': 'சம வாய்ப்பு சுழற்சி (15%)',
+    'matching.proximity': 'புவியியல் அருகாமை',
+    'matching.rating': 'தரம் மற்றும் மதிப்பீடு',
+    'matching.certification': 'NSQF திறன் சான்றிதழ்',
+    'matching.rotation': 'சம வாய்ப்பு சுழற்சி',
     'matching.dispatch': 'தொழிலாளரை அனுப்புக',
     'matching.verifiedArtisan': 'சரிபார்க்கப்பட்ட உறுப்பினர்',
     'status.verifiedSession': 'பாதுகாப்பான கூட்டுறவு அமர்வு',
+    'status.pending': 'நிலுவையில்',
+    'status.underReview': 'பரிசீலனையில்',
+    'status.inProgress': 'நடைபெறுகிறது',
+    'status.completed': 'முடிந்தது',
+    'status.resolved': 'தீர்க்கப்பட்டது',
+    'status.verified': 'சரிபார்க்கப்பட்டது',
+    'status.rejected': 'நிராகரிக்கப்பட்டது',
+    'service.electrician': 'எலக்ட்ரீஷியன்',
+    'service.plumber': 'பிளம்பர்',
+    'service.cleaner': 'ஆழமான துப்புரவு',
+    'service.caregiver': 'முதியோர் மற்றும் நோயாளி பராமரிப்பாளர்',
+    'table.searchPlaceholder': 'பதிவுகளைத் தேடு...',
+    'table.noRecords': 'பதிவுகள் இல்லை',
+    'table.noRecordsDesc': 'உங்கள் தேடலுக்கு பொருந்தும் தகவல்கள் இல்லை.',
+    'table.prevPage': 'முந்தைய பக்கம்',
+    'table.nextPage': 'அடுத்த பக்கம்',
     'chat.placeholder': 'உங்களுக்கு தேவையான சேவையை விளக்குக...',
     'chat.send': 'அனுப்புக',
     'chat.assistantGreeting': 'வணக்கம்! நான் சஹாயக் AI. உங்கள் தேவையை கூறுங்கள், சிறந்த கூட்டுறவு கலைஞரை பரிந்துரைக்கிறேன்.',
@@ -255,6 +435,33 @@ const TRANSLATIONS: Record<SupportedLanguage, Record<string, string>> = {
     'nav.signIn': 'లాగిన్ అవ్వండి',
     'nav.bookService': 'సేవను బుక్ చేయండి',
     'nav.roleSwitcher': 'పాత్ర మార్చండి',
+    'nav.navigation': 'నావిగేషన్',
+    'nav.overview': 'అవలోకనం',
+    'nav.exploreBook': 'అన్వేషించి బుక్ చేయండి',
+    'nav.myBookings': 'నా బుకింగ్‌లు',
+    'nav.invoices': 'బిల్లులు & రసీదులు',
+    'nav.support': 'సహాయం & మద్దతు',
+    'nav.artisanHub': 'కార్మిక కేంద్రం',
+    'nav.availableJobs': 'అందుబాటులో ఉన్న పనులు',
+    'nav.earnings': 'సంపాదన & చెల్లింపులు',
+    'nav.welfare': 'సంక్షేమ పథకాలు',
+    'nav.kycProfile': 'KYC & ప్రొఫైల్',
+    'nav.branchDashboard': 'బ్రాంచ్ డాష్‌బోర్డ్',
+    'nav.artisansGuild': 'కళాకారులు & గిల్డ్',
+    'nav.disputeDesk': 'వివాద పరిష్కార డెస్క్',
+    'nav.aiForecast': 'AI డిమాండ్ అంచనా',
+    'nav.welfareFund': 'సంక్షేమం & నిధి',
+    'nav.apexGovernance': 'అపెక్స్ పాలన',
+    'nav.kycVerification': 'KYC ధృవీకరణ',
+    'nav.memberSocieties': 'సభ్య సంఘాలు',
+    'nav.stateAnalytics': 'రాష్ట్ర విశ్లేషణ',
+    'nav.platformMatrix': 'ప్లాట్‌ఫారమ్ మాతృక',
+    'nav.federationRegistry': 'సమాఖ్య రిజిస్ట్రీ',
+    'nav.systemLogs': 'సిస్టమ్ లాగ్‌లు & RLS',
+    'nav.publicHome': 'పబ్లిక్ హోమ్',
+    'sidebar.portalSubtitle': 'సహకార పోర్టల్',
+    'sidebar.aiTitle': 'సహాయక్ AI మాచర్',
+    'sidebar.switchRole': 'పాత్ర / పోర్టల్ మార్చండి',
     'role.customer': 'గృహ యజమాని',
     'role.worker': 'నైపుణ్య కళాకారుడు',
     'role.society': 'సంఘం అడ్మిన్',
@@ -279,21 +486,39 @@ const TRANSLATIONS: Record<SupportedLanguage, Record<string, string>> = {
     'why.card1.desc': 'జీరో కమీషన్. కస్టమర్ చెల్లింపు పూర్తిగా కార్మికుడి సంక్షేమ నిధికి చేరుతుంది.',
     'why.card2.title': 'ప్రభుత్వ NSQF ధృవీకరణ',
     'why.card2.desc': 'ప్రతి కార్మికుడు స్కిల్ ఇండియా డిజిటల్ NSQF ప్రమాణాల ప్రకారం సర్టిఫై చేయబడ్డారు.',
-    'why.card3.title': 'సామాజిక భద్రత & బీమా',
-    'why.card3.desc': 'ప్రమాద బీమా మరియు ఆరోగ్య ప్రయోజనాలలో స్వయంచాలక నమోదు.',
+    'why.card3.title': 'ప్రజాస్వామిక సంఘ పాలన',
+    'why.card3.desc': 'రాష్ట్ర సమాఖ్య పర్యవేక్షణలో నమోదైన సహకార సంఘాల యాజమాన్యంలో నడుస్తుంది.',
+    'why.card4.title': 'సామాజిక భద్రత & బీమా',
+    'why.card4.desc': 'ప్రతి పని PMSBY ప్రమాద బీమా, కుటుంబ వైద్య సహాయం మరియు NSDC నైపుణ్య అభివృద్ధికి తోడ్పడుతుంది.',
     'cta.title': 'నమ్మకమైన సహకార సేవలను పొందడానికి సిద్ధంగా ఉన్నారా?',
     'cta.desc': '2 నిమిషాల్లో ధృవీకరించబడిన నిపుణుడిని బుక్ చేయండి.',
     'cta.bookNow': 'ఇప్పుడే బుక్ చేయండి',
     'cta.register': 'సంఘాన్ని నమోదు చేయండి',
     'matching.aiTitle': 'సహాయక్ AI — కార్మికుల సిఫార్సు సలహాదారు',
     'matching.deterministicBadge': 'పారదర్శక స్కోరింగ్ వ్యవస్థ',
-    'matching.proximity': 'భౌగోళిక సామీప్యత (40%)',
-    'matching.rating': 'అనుభవం & రేటింగ్ (25%)',
-    'matching.certification': 'NSQF నైపుణ్య ధృవీకరణ (20%)',
-    'matching.rotation': 'సమాన అవకాశ రొటేషన్ (15%)',
+    'matching.proximity': 'భౌగోళిక సామీప్యత',
+    'matching.rating': 'అనుభవం & రేటింగ్',
+    'matching.certification': 'NSQF నైపుణ్య ధృవీకరణ',
+    'matching.rotation': 'సమాన అవకాశ రొటేషన్',
     'matching.dispatch': 'కార్మికుడిని కేటాయించండి',
     'matching.verifiedArtisan': 'ధృవీకరించబడిన సభ్యుడు',
     'status.verifiedSession': 'సురక్షిత సహకార సెషన్',
+    'status.pending': 'పెండింగ్‌లో ఉంది',
+    'status.underReview': 'సమీక్షలో ఉంది',
+    'status.inProgress': 'పురోగతిలో ఉంది',
+    'status.completed': 'పూర్తయింది',
+    'status.resolved': 'పరిష్కరించబడింది',
+    'status.verified': 'ధృవీకరించబడింది',
+    'status.rejected': 'తిరస్కరించబడింది',
+    'service.electrician': 'ఎలక్ట్రీషియన్',
+    'service.plumber': 'ప్లంబర్',
+    'service.cleaner': 'డీప్ క్లీనర్',
+    'service.caregiver': 'వృద్ధులు & రోగుల సంరక్షకుడు',
+    'table.searchPlaceholder': 'రికార్డులను శోధించండి...',
+    'table.noRecords': 'రికార్డులు కనుగొనబడలేదు',
+    'table.noRecordsDesc': 'మీ ప్రమాణాలకు సరిపోలే అంశాలు లేవు.',
+    'table.prevPage': 'మునుపటి పేజీ',
+    'table.nextPage': 'తదుపరి పేజీ',
     'chat.placeholder': 'మీకు అవసరమైన సేవను వివరించండి...',
     'chat.send': 'పంపండి',
     'chat.assistantGreeting': 'నమస్కారం! నేను సహాయక్ AI. మీ సేవ అవసరాన్ని నాకు చెప్పండి.',
@@ -310,6 +535,33 @@ const TRANSLATIONS: Record<SupportedLanguage, Record<string, string>> = {
     'nav.signIn': 'साइन इन करा',
     'nav.bookService': 'सेवा बुक करा',
     'nav.roleSwitcher': 'भूमिका बदला',
+    'nav.navigation': 'नेव्हिगेशन',
+    'nav.overview': 'आढावा',
+    'nav.exploreBook': 'शोधा आणि बुक करा',
+    'nav.myBookings': 'माझ्या बुकिंग्ज',
+    'nav.invoices': 'पावत्या आणि देयके',
+    'nav.support': 'मदत आणि सहाय्य',
+    'nav.artisanHub': 'कारागीर केंद्र',
+    'nav.availableJobs': 'उपलब्ध कामे',
+    'nav.earnings': 'कमाई आणि मोबदला',
+    'nav.welfare': 'कल्याणकारी योजना',
+    'nav.kycProfile': 'KYC आणि प्रोफाइल',
+    'nav.branchDashboard': 'शाखा डॅशबोर्ड',
+    'nav.artisansGuild': 'कारागीर आणि गिल्ड',
+    'nav.disputeDesk': 'तक्रार निवारण कक्ष',
+    'nav.aiForecast': 'AI मागणी अंदाज',
+    'nav.welfareFund': 'कल्याण आणि निधी',
+    'nav.apexGovernance': 'शीर्ष प्रशासन',
+    'nav.kycVerification': 'KYC पडताळणी',
+    'nav.memberSocieties': 'सदस्य संस्था',
+    'nav.stateAnalytics': 'राज्य विश्लेषण',
+    'nav.platformMatrix': 'प्लॅटफॉर्म मॅट्रिक्स',
+    'nav.federationRegistry': 'महासंघ नोंदणी',
+    'nav.systemLogs': 'सिस्टम लॉग आणि RLS',
+    'nav.publicHome': 'सार्वजनिक मुख्यपृष्ठ',
+    'sidebar.portalSubtitle': 'सहकारी पोर्टल',
+    'sidebar.aiTitle': 'सहायक AI मॅचर',
+    'sidebar.switchRole': 'भूमिका / पोर्टल बदला',
     'role.customer': 'घरगुती ग्राहक',
     'role.worker': 'प्रमाणित कारागीर',
     'role.society': 'संस्था प्रशासक',
@@ -334,21 +586,39 @@ const TRANSLATIONS: Record<SupportedLanguage, Record<string, string>> = {
     'why.card1.desc': 'शून्य कमिशन. ग्राहकांचे १००% पैसे थेट कारागीर आणि कल्याण निधीला मिळतात.',
     'why.card2.title': 'सरकारी NSQF प्रमाणित',
     'why.card2.desc': 'प्रत्येक कामगार स्किल इंडिया डिजिटल NSQF मानकांनुसार प्रमाणित आहे.',
-    'why.card3.title': 'सामाजिक सुरक्षा आणि विमा',
-    'why.card3.desc': 'अपघात विमा आणि आरोग्य लाभांमध्ये थेट नावनोंदणी.',
+    'why.card3.title': 'लोकशाही सहकारी प्रशासन',
+    'why.card3.desc': 'राज्य महासंघाच्या देखरेखीखाली नोंदणीकृत सहकारी संस्थांच्या मालकीचे व्यासपीठ.',
+    'why.card4.title': 'सामाजिक सुरक्षा आणि विमा',
+    'why.card4.desc': 'प्रत्येक कामातून PMSBY अपघात विमा, वैद्यकीय संरक्षण आणि NSDC कौशल्य विकासाला निधी मिळतो.',
     'cta.title': 'विश्वासार्ह सहकारी सेवेचा अनुभव घेण्यास तयार आहात का?',
     'cta.desc': '2 मिनिटांत तंत्रज्ञ बुक करा किंवा तुमची संस्था फेडरेशनमध्ये नोंदणीकृत करा.',
     'cta.bookNow': 'आता बुक करा',
     'cta.register': 'संस्था नोंदणी करा',
     'matching.aiTitle': 'सहायक AI — कामगार शिफारस सल्लागार',
     'matching.deterministicBadge': 'पारदर्शक स्कोअरिंग पद्धत',
-    'matching.proximity': 'भौगोलिक समीपता (40%)',
-    'matching.rating': 'अनुभव आणि रेटिंग (25%)',
-    'matching.certification': 'NSQF कौशल्य प्रमाणपत्र (20%)',
-    'matching.rotation': 'समान संधी रोटेशन (15%)',
+    'matching.proximity': 'भौगोलिक समीपता',
+    'matching.rating': 'अनुभव आणि रेटिंग',
+    'matching.certification': 'NSQF कौशल्य प्रमाणपत्र',
+    'matching.rotation': 'समान संधी रोटेशन',
     'matching.dispatch': 'कारागीर नियुक्त करा',
     'matching.verifiedArtisan': 'सत्यापित सहकारी सदस्य',
     'status.verifiedSession': 'सत्यापित सहकारी सत्र',
+    'status.pending': 'प्रलंबित',
+    'status.underReview': 'पुनरावलोकनाधीन',
+    'status.inProgress': 'काम सुरू आहे',
+    'status.completed': 'पूर्ण झाले',
+    'status.resolved': 'निराकरण झाले',
+    'status.verified': 'सत्यापित',
+    'status.rejected': 'नाकारले',
+    'service.electrician': 'इलेक्ट्रिशियन',
+    'service.plumber': 'प्लंबर',
+    'service.cleaner': 'डीप क्लीनर',
+    'service.caregiver': 'वृद्ध आणि रुग्ण काळजीवाहक',
+    'table.searchPlaceholder': 'नोंदी शोधा...',
+    'table.noRecords': 'नोंदी आढळल्या नाहीत',
+    'table.noRecordsDesc': 'तुमच्या निकषांशी जुळणारे कोणतेही घटक नाहीत.',
+    'table.prevPage': 'मागील पृष्ठ',
+    'table.nextPage': 'पुढील पृष्ठ',
     'chat.placeholder': 'तुम्हाला कोणती सेवा हवी आहे ते सांगा...',
     'chat.send': 'पाठवा',
     'chat.assistantGreeting': 'नमस्कार! मी सहायक AI आहे. तुम्हाला कोणत्या दुरुस्तीची आवश्यकता आहे ते सांगा.',
@@ -365,6 +635,33 @@ const TRANSLATIONS: Record<SupportedLanguage, Record<string, string>> = {
     'nav.signIn': 'লগ ইন করুন',
     'nav.bookService': 'পরিষেবা বুক করুন',
     'nav.roleSwitcher': 'ভূমিকা পরিবর্তন',
+    'nav.navigation': 'নেভিগেশন',
+    'nav.overview': 'সংক্ষিপ্ত বিবরণ',
+    'nav.exploreBook': 'খুঁজুন ও বুক করুন',
+    'nav.myBookings': 'আমার বুকিং',
+    'nav.invoices': 'রসিদ ও পেমেন্ট',
+    'nav.support': 'সহায়তা ও সমর্থন',
+    'nav.artisanHub': 'কারিগর কেন্দ্র',
+    'nav.availableJobs': 'উপলব্ধ কাজ',
+    'nav.earnings': 'আয় ও পেআউট',
+    'nav.welfare': 'কল্যাণ প্রকল্প',
+    'nav.kycProfile': 'KYC ও প্রোফাইল',
+    'nav.branchDashboard': 'শাখা ড্যাশবোর্ড',
+    'nav.artisansGuild': 'কারিগর ও গিল্ড',
+    'nav.disputeDesk': 'বিরোধ নিষ্পত্তি ডেস্ক',
+    'nav.aiForecast': 'AI চাহিদা পূর্বাভাস',
+    'nav.welfareFund': 'কল্যাণ ও তহবিল',
+    'nav.apexGovernance': 'শীর্ষ শাসন',
+    'nav.kycVerification': 'KYC যাচাইকরণ',
+    'nav.memberSocieties': 'সদস্য সমিতি',
+    'nav.stateAnalytics': 'রাজ্য বিশ্লেষণ',
+    'nav.platformMatrix': 'প্ল্যাটফর্ম ম্যাট্রিক্স',
+    'nav.federationRegistry': 'ফেডারেশন নিবন্ধন',
+    'nav.systemLogs': 'সিস্টেম লগ ও RLS',
+    'nav.publicHome': 'পাবলিক হোম',
+    'sidebar.portalSubtitle': 'সমবায় পোর্টাল',
+    'sidebar.aiTitle': 'সহায়ক AI ম্যাচিং',
+    'sidebar.switchRole': 'ভূমিকা / পোর্টাল বদলান',
     'role.customer': 'গৃহস্থ গ্রাহক',
     'role.worker': 'দক্ষ কারিগর',
     'role.society': 'সমিতি প্রশাসক',
@@ -389,21 +686,39 @@ const TRANSLATIONS: Record<SupportedLanguage, Record<string, string>> = {
     'why.card1.desc': 'শূন্য কমিশন। গ্রাহকের পেমেন্টের সম্পূর্ণ টাকা সরাসরি কারিগর ও কল্যাণ তহবিলে যায়।',
     'why.card2.title': 'সরকারি NSQF প্রত্যয়িত',
     'why.card2.desc': 'প্রতিটি কর্মী স্কিল ইন্ডিয়া ডিজিটাল NSQF মান অনুযায়ী প্রত্যয়িত।',
-    'why.card3.title': 'সামাজিক নিরাপত্তা ও বিমা',
-    'why.card3.desc': 'দুর্ঘটনা বিমা ও স্বাস্থ্য সুবিধায় স্বয়ংক্রিয় অন্তর্ভুক্তি।',
+    'why.card3.title': 'গণতান্ত্রিক সমবায় পরিচালনা',
+    'why.card3.desc': 'রাজ্য ফেডারেশনের তত্ত্বাবধানে নিবন্ধিত সমবায় সমিতির মালিকানাধীন ও পরিচালিত।',
+    'why.card4.title': 'সামাজিক নিরাপত্তা ও বিমা',
+    'why.card4.desc': 'প্রতিটি কাজ PMSBY দুর্ঘটনা বিমা, পারিবারিক চিকিৎসা সহায়তা ও NSDC দক্ষতা উন্নয়নে অবদান রাখে।',
     'cta.title': 'বিশ্বস্ত সমবায় পরিষেবার অভিজ্ঞতা নিতে প্রস্তুত?',
     'cta.desc': '২ মিনিটে প্রত্যয়িত টেকনিশিয়ান বুক করুন বা আপনার সমিতি নিবন্ধন করুন।',
     'cta.bookNow': 'এখনই বুক করুন',
     'cta.register': 'সমিতি নিবন্ধন করুন',
     'matching.aiTitle': 'সহায়ক AI — কর্মী সুপারিশ উপদেষ্টা',
     'matching.deterministicBadge': 'স্বচ্ছ স্কোরিং ব্যবস্থা',
-    'matching.proximity': 'ভৌগোলিক নৈকট্য (৪০%)',
-    'matching.rating': 'অভিজ্ঞতা ও রেটিং (২৫%)',
-    'matching.certification': 'NSQF দক্ষতা সনদ (২০%)',
-    'matching.rotation': 'সমান সুযোগ আবর্তন (১৫%)',
+    'matching.proximity': 'ভৌগোলিক নৈকট্য',
+    'matching.rating': 'অভিজ্ঞতা ও রেটিং',
+    'matching.certification': 'NSQF দক্ষতা সনদ',
+    'matching.rotation': 'সমান সুযোগ আবর্তন',
     'matching.dispatch': 'কারিগর প্রেরণ করুন',
     'matching.verifiedArtisan': 'অনুমোদিত সমবায় সদস্য',
     'status.verifiedSession': 'সুরক্ষিত সমবায় অধিবেশন',
+    'status.pending': 'মুলতুবি',
+    'status.underReview': 'পর্যালোচনাধীন',
+    'status.inProgress': 'চলমান',
+    'status.completed': 'সম্পন্ন',
+    'status.resolved': 'সমাধান হয়েছে',
+    'status.verified': 'যাচাইকৃত',
+    'status.rejected': 'প্রত্যাখ্যাত',
+    'service.electrician': 'ইলেকট্রিশিয়ান',
+    'service.plumber': 'প্লাম্বার',
+    'service.cleaner': 'ডিপ ক্লিনার',
+    'service.caregiver': 'বয়স্ক ও রোগী সেবাকারী',
+    'table.searchPlaceholder': 'নথি খুঁজুন...',
+    'table.noRecords': 'কোনো তথ্য পাওয়া যায়নি',
+    'table.noRecordsDesc': 'আপনার শর্তের সাথে মেলে এমন কোনো আইটেম নেই।',
+    'table.prevPage': 'আগের পৃষ্ঠা',
+    'table.nextPage': 'পরের পৃষ্ঠা',
     'chat.placeholder': 'আপনার প্রয়োজনীয় পরিষেবা বর্ণনা করুন...',
     'chat.send': 'পাঠান',
     'chat.assistantGreeting': 'নমস্কার! আমি সহায়ক AI। আপনার কী সাহায্য লাগবে আমাকে বলুন।',
@@ -420,6 +735,33 @@ const TRANSLATIONS: Record<SupportedLanguage, Record<string, string>> = {
     'nav.signIn': 'સાઇન ઇન કરો',
     'nav.bookService': 'સેવા બુક કરો',
     'nav.roleSwitcher': 'રોલ બદલો',
+    'nav.navigation': 'નેવિગેશન',
+    'nav.overview': 'ઝાંખી',
+    'nav.exploreBook': 'શોધો અને બુક કરો',
+    'nav.myBookings': 'મારા બુકિંગ',
+    'nav.invoices': 'બિલ અને રસીદ',
+    'nav.support': 'મદદ અને સહાય',
+    'nav.artisanHub': 'કારીગર હબ',
+    'nav.availableJobs': 'ઉપલબ્ધ કામ',
+    'nav.earnings': 'કમાણી અને ચૂકવણી',
+    'nav.welfare': 'કલ્યાણ યોજનાઓ',
+    'nav.kycProfile': 'KYC અને પ્રોફાઇલ',
+    'nav.branchDashboard': 'શાખા ડેશબોર્ડ',
+    'nav.artisansGuild': 'કારીગરો અને ગિલ્ડ',
+    'nav.disputeDesk': 'તકરાર નિવારણ ડેસ્ક',
+    'nav.aiForecast': 'AI માંગ આગાહી',
+    'nav.welfareFund': 'કલ્યાણ અને ભંડોળ',
+    'nav.apexGovernance': 'શિખર શાસન',
+    'nav.kycVerification': 'KYC ચકાસણી',
+    'nav.memberSocieties': 'સભ્ય મંડળીઓ',
+    'nav.stateAnalytics': 'રાજ્ય વિશ્લેષણ',
+    'nav.platformMatrix': 'પ્લેટફોર્મ મેટ્રિક્સ',
+    'nav.federationRegistry': 'ફેડરેશન રજિસ્ટ્રી',
+    'nav.systemLogs': 'સિસ્ટમ લોગ અને RLS',
+    'nav.publicHome': 'જાહેર હોમ',
+    'sidebar.portalSubtitle': 'સહકારી પોર્ટલ',
+    'sidebar.aiTitle': 'સહાયક AI મેચર',
+    'sidebar.switchRole': 'ભૂમિકા / પોર્ટલ બદલો',
     'role.customer': 'ઘરગથ્થુ સભ્ય',
     'role.worker': 'કુશળ કારીગર',
     'role.society': 'મંડળી એડમિન',
@@ -444,21 +786,39 @@ const TRANSLATIONS: Record<SupportedLanguage, Record<string, string>> = {
     'why.card1.desc': 'ઝીરો કમિશન. ગ્રાહકની ચૂકવણીના 100% નાણાં સીધા કારીગર અને કલ્યાણ ભંડોળમાં જાય છે.',
     'why.card2.title': 'સરકારી NSQF પ્રમાણિત',
     'why.card2.desc': 'દરેક કાર્યકર સ્કિલ ઇન્ડિયા ડિજિટલ NSQF ધોરણો હેઠળ પ્રમાણિત છે.',
-    'why.card3.title': 'સામાજિક સુરક્ષા અને વીમો',
-    'why.card3.desc': 'અકસ્માત વીમો અને આરોગ્ય સુવિધાઓમાં આપમેળે નોંધણી.',
+    'why.card3.title': 'લોકશાહી સહકારી શાસન',
+    'why.card3.desc': 'રાજ્ય ફેડરેશનની દેખરેખ હેઠળ નોંધાયેલ સહકારી મંડળીઓની માલિકી અને સંચાલન.',
+    'why.card4.title': 'સામાજિક સુરક્ષા અને વીમો',
+    'why.card4.desc': 'દરેક કાર્ય PMSBY અકસ્માત વીમો, કુટુંબ તબીબી સુરક્ષા અને NSDC કૌશલ્ય વિકાસને ટેકો આપે છે.',
     'cta.title': 'વિશ્વસનીય સહકારી સેવાનો લાભ લેવા તૈયાર છો?',
     'cta.desc': '2 મિનિટમાં ટેકનિશિયન બુક કરો અથવા તમારી મંડળી નોંધાવો.',
     'cta.bookNow': 'હમણાં બુક કરો',
     'cta.register': 'મંડળી નોંધાવો',
     'matching.aiTitle': 'સહાયક AI — કારીગર ભલામણ સલાહકાર',
     'matching.deterministicBadge': 'પારદર્શક સ્કોરિંગ પદ્ધતિ',
-    'matching.proximity': 'ભૌગોલિક નિકટતા (40%)',
-    'matching.rating': 'અનુભવ અને રેટિંગ (25%)',
-    'matching.certification': 'NSQF કૌશલ્ય પ્રમાણપત્ર (20%)',
-    'matching.rotation': 'સમાન તક રોટેશન (15%)',
+    'matching.proximity': 'ભૌગોલિક નિકટતા',
+    'matching.rating': 'અનુભવ અને રેટિંગ',
+    'matching.certification': 'NSQF કૌશલ્ય પ્રમાણપત્ર',
+    'matching.rotation': 'સમાન તક રોટેશન',
     'matching.dispatch': 'કારીગર મોકલો',
     'matching.verifiedArtisan': 'ચકાસાયેલ સહકારી સભ્ય',
     'status.verifiedSession': 'ચકાસાયેલ સહકારી સત્ર',
+    'status.pending': 'બાકી',
+    'status.underReview': 'સમીક્ષા હેઠળ',
+    'status.inProgress': 'કામ ચાલુ છે',
+    'status.completed': 'પૂર્ણ થયું',
+    'status.resolved': 'નિવારણ થયું',
+    'status.verified': 'ચકાસાયેલ',
+    'status.rejected': 'નામંજૂર',
+    'service.electrician': 'ઇલેક્ટ્રિશિયન',
+    'service.plumber': 'પ્લમ્બર',
+    'service.cleaner': 'ડીપ ક્લીનર',
+    'service.caregiver': 'વડીલ અને દર્દી સંભાળ રાખનાર',
+    'table.searchPlaceholder': 'રેકોર્ડ શોધો...',
+    'table.noRecords': 'કોઈ રેકોર્ડ મળ્યા નથી',
+    'table.noRecordsDesc': 'તમારા માપદંડો સાથે મેળ ખાતી કોઈ વિગત નથી.',
+    'table.prevPage': 'પાછલું પૃષ્ઠ',
+    'table.nextPage': 'આગલું પૃષ્ઠ',
     'chat.placeholder': 'તમને જોઈતી સેવાનું વર્ણન કરો...',
     'chat.send': 'મોકલો',
     'chat.assistantGreeting': 'નમસ્તે! હું સહાયક AI છું. તમારી સેવાની જરૂરિયાત મને જણાવો.',
@@ -492,9 +852,23 @@ const PHRASE_DICTIONARIES: Record<SupportedLanguage, Record<string, string>> = {
     'Society Operations': 'सोसायटी संचालन',
     'State Apex': 'राज्य शीर्ष निकाय',
     'Federation Apex': 'महासंघ एपेक्स',
+    'Super Admin': 'सुपर एडमिन',
     'Enter Portal': 'पोर्टल में प्रवेश करें',
     'Fair Wage Band': 'उचित वेतन सीमा',
     'Book': 'बुक करें',
+    'Book This Trade': 'यह सेवा बुक करें',
+    'Electrician': 'इलेक्ट्रीशियन',
+    'Plumber': 'प्लंबर',
+    'Deep Cleaner': 'डीप क्लीनर',
+    'Elder & Patient Caregiver': 'बुजुर्ग और रोगी देखभालकर्ता',
+    'Home wiring, appliance installations, circuit diagnostics, and emergency repair.':
+      'घरेलू वायरिंग, उपकरण स्थापना, सर्किट जांच और आपातकालीन मरम्मत।',
+    'Pipe fittings, leak resolution, sanitary installations, and pressure diagnostics.':
+      'पाइप फिटिंग, रिसाव समाधान, सैनिटरी इंस्टॉलेशन और दबाव जांच।',
+    'Sanitization, comprehensive kitchen & bathroom restoration, and eco-friendly deep cleaning.':
+      'सैनिटाइजेशन, रसोई व बाथरूम की गहन सफाई और पर्यावरण-अनुकूल डीप क्लीनिंग।',
+    'Assisted mobility, medication schedule management, post-operative care, and companionship.':
+      'सहायक गतिशीलता, दवा समय प्रबंधन, शल्य-चिकित्सा उपरांत देखभाल और संगति।',
     'Certified Electrician': 'प्रमाणित इलेक्ट्रीशियन',
     'Master Plumber': 'मास्टर प्लंबर',
     'Sanitation & Deep Cleaning': 'स्वच्छता और गहरी सफाई',
@@ -503,6 +877,14 @@ const PHRASE_DICTIONARIES: Record<SupportedLanguage, Record<string, string>> = {
     'Pipe leaks, drainage, fixture repairs, water tanks': 'पाइप रिसाव, जल निकासी, नल व टंकी मरम्मत',
     'Full-house sanitization, kitchen/bath deep scrub': 'पूरे घर का सैनिटाइजेशन, रसोई व बाथरूम सफाई',
     'Compassionate assistance, mobility support, bedside care': 'देखभाल सहायता, गतिशीलता समर्थन, सेवा',
+    'Explore Certified Guild Services': 'प्रमाणित गिल्ड सेवाएं देखें',
+    'Cooperative Trade Catalog': 'सहकारी सेवा कैटलॉग',
+    'Typical Duration': 'अनुमानित समय',
+    'certified completion': 'प्रमाणित कार्य पूर्णता',
+    '0% Commission • 100% Direct Payout': '0% कमीशन • 100% सीधा भुगतान',
+    'Active Artisans': 'सक्रिय कारीगर',
+    'Need emergency electrical or plumbing repair?': 'क्या आपको आपातकालीन इलेक्ट्रिकल या प्लंबिंग मरम्मत चाहिए?',
+    'Request Emergency Dispatch': 'आपातकालीन प्रेषण का अनुरोध करें',
     'Services': 'सेवाएं',
     'Ecosystem': 'पारिस्थितिकी तंत्र',
     'Portals': 'पोर्टल्स',
@@ -516,11 +898,74 @@ const PHRASE_DICTIONARIES: Record<SupportedLanguage, Record<string, string>> = {
     'How It Works': 'यह कैसे काम करता है',
     'Cooperative Bylaws': 'सहकारी उप-नियम',
     'Role Switcher / Sign In': 'भूमिका बदलें / साइन इन',
+    'Role Switcher': 'भूमिका बदलें',
+    'Cooperative Verified Session': 'सहकारी सत्यापित सत्र',
     'Multi-Tenant Cooperative Federation Architecture': 'मल्टी-टेनेंट सहकारी महासंघ वास्तुकला',
     '0% Middleman Cut': '0% बिचौलिया कटौती',
     'DPDPA 2023 Compliant': 'DPDPA 2023 अनुपालन',
     'PostGIS Dispatch': 'PostGIS जीपीएस प्रेषण',
     'Cooperative-owned public digital infrastructure.': 'सहकारी स्वामित्व वाला सार्वजनिक डिजिटल बुनियादी ढांचा।',
+    'Cooperative Portal': 'सहकारी पोर्टल',
+    'Navigation': 'नेविगेशन',
+    'Sahayak AI': 'सहायक AI',
+    'Sahayak AI Matcher': 'सहायक AI मैचर',
+    'Switch Role / Portal': 'भूमिका / पोर्टल बदलें',
+    'Public Home': 'सार्वजनिक होम',
+    'Overview': 'अवलोकन',
+    'Explore & Book': 'खोजें और बुक करें',
+    'My Bookings': 'मेरी बुकिंग',
+    'Invoices & Receipts': 'चालान और रसीदें',
+    'Support & Help': 'सहायता और मदद',
+    'Artisan Hub': 'कारीगर केंद्र',
+    'Available Jobs': 'उपलब्ध कार्य',
+    'Earnings & Payouts': 'आय और भुगतान',
+    'Welfare Schemes': 'कल्याण योजनाएं',
+    'KYC & Profile': 'केवाईसी और प्रोफ़ाइल',
+    'Branch Dashboard': 'शाखा डैशबोर्ड',
+    'Artisans & Guild': 'कारीगर और गिल्ड',
+    'Dispute Desk': 'विवाद निवारण डेस्क',
+    'AI Demand Forecast': 'AI मांग पूर्वानुमान',
+    'Welfare & Fund': 'कल्याण और कोष',
+    'Apex Governance': 'शीर्ष शासन',
+    'KYC Verification': 'केवाईसी सत्यापन',
+    'Member Societies': 'सदस्य समितियां',
+    'State Analytics': 'राज्य विश्लेषण',
+    'Platform Matrix': 'प्लेटफ़ॉर्म मैट्रिक्स',
+    'Federation Registry': 'महासंघ रजिस्ट्री',
+    'System Logs & RLS': 'सिस्टम लॉग और RLS',
+    'Household Member': 'परिवार / उपभोक्ता',
+    'Guild Artisan': 'प्रमाणित कारीगर',
+    'Society Admin': 'सोसायटी प्रशासक',
+    'CUSTOMER': 'ग्राहक',
+    'WORKER': 'कारीगर',
+    'SOCIETY ADMIN': 'सोसायटी प्रशासक',
+    'FEDERATION ADMIN': 'फेडरेशन प्रशासक',
+    'SUPER ADMIN': 'सुपर एडमिन',
+    'PENDING': 'लंबित',
+    'UNDER REVIEW': 'समीक्षाधीन',
+    'IN REVIEW': 'समीक्षाधीन',
+    'IN PROGRESS': 'प्रगति पर',
+    'COMPLETED': 'पूर्ण',
+    'RESOLVED': 'सुलझाया गया',
+    'VERIFIED': 'सत्यापित',
+    'REJECTED': 'अस्वीकृत',
+    'MATCHED': 'मिलान हुआ',
+    'ACCEPTED': 'स्वीकृत',
+    'ASSIGNED': 'नियुक्त',
+    'CANCELLED': 'रद्द',
+    'OPEN': 'खुला',
+    'ESCALATED': 'उच्च स्तर पर भेजा',
+    'DISPUTED': 'विवादित',
+    'ONLINE': 'ऑनलाइन',
+    'OFFLINE': 'ऑफ़लाइन',
+    'ACTIVE': 'सक्रिय',
+    'ENROLLED': 'नामांकित',
+    'ELIGIBLE': 'पात्र',
+    'Pending': 'लंबित',
+    'Under Review': 'समीक्षाधीन',
+    'In Review': 'समीक्षाधीन',
+    'Verified': 'सत्यापित',
+    'Rejected': 'अस्वीकृत',
     'Household Service Hub': 'घरेलू सेवा हब',
     'Manage your home service requests, live artisan tracking, and cooperative receipts.': 'अपने सेवा अनुरोध, लाइव कारीगर ट्रैकिंग और रसीदें प्रबंधित करें।',
     'My Service Bookings': 'मेरी सेवा बुकिंग',
@@ -559,6 +1004,38 @@ const PHRASE_DICTIONARIES: Record<SupportedLanguage, Record<string, string>> = {
     'Message': 'संदेश भेजें',
     'Pay with Razorpay': 'रेज़रपे से भुगतान करें',
     'Cooperative Backed': 'सहकारी समर्थित',
+    'Search records...': 'रिकॉर्ड खोजें...',
+    'No records found': 'कोई रिकॉर्ड नहीं मिला',
+    'There are no items matching your criteria.': 'आपके मानदंडों से मेल खाने वाला कोई विवरण नहीं है।',
+    'Previous page': 'पिछला पृष्ठ',
+    'Next page': 'अगला पृष्ठ',
+    'About BharatGig': 'भारतगिग के बारे में',
+    'Cooperative Ownership': 'सहकारी स्वामित्व',
+    'Standardized Fair Wage Bands': 'मानकीकृत उचित वेतन श्रेणियां',
+    'Multi-Tier Governance': 'बहु-स्तरीय शासन',
+    'Institutional Social Security': 'संस्थागत सामाजिक सुरक्षा',
+    'For Skilled Artisans & Workers': 'कुशल कारीगरों और श्रमिकों के लिए',
+    'Keep 100% of Your Hard-Earned Wages.': 'अपनी मेहनत की 100% कमाई अपने पास रखें।',
+    'Zero Commission Cut': 'शून्य कमीशन कटौती',
+    'Cooperative Social Security': 'सहकारी सामाजिक सुरक्षा',
+    'Cooperative Guild Membership': 'सहकारी गिल्ड सदस्यता',
+    'For Registered Cooperative Societies': 'पंजीकृत सहकारी समितियों के लिए',
+    'Digital Public Infrastructure for Cooperative Societies': 'सहकारी समितियों के लिए डिजिटल सार्वजनिक बुनियादी ढांचा',
+    'Cooperative Role & Access Portal': 'सहकारी भूमिका और प्रवेश पोर्टल',
+    'Sign In & Demo Access': 'साइन इन और डेमो एक्सेस',
+    'New Registration': 'नया पंजीकरण',
+    'Select Your Role': 'अपनी भूमिका चुनें',
+    'Mobile Number': 'मोबाइल नंबर',
+    'Send Verification OTP': 'सत्यापन OTP भेजें',
+    'Enter 6-Digit OTP': '6-अंकीय OTP दर्ज करें',
+    'Verify OTP & Enter Portal': 'OTP सत्यापित करें और पोर्टल में प्रवेश करें',
+    'Full Name': 'पूरा नाम',
+    'Complete Registration & Enter': 'पंजीकरण पूरा करें और प्रवेश करें',
+    'Social Security & Insurance': 'सामाजिक सुरक्षा और बीमा',
+    '100% Wage Protection': '100% वेतन सुरक्षा',
+    'Govt NSQF Certified': 'सरकारी NSQF प्रमाणित',
+    'Booking & Service Completion Flow': 'बुकिंग और सेवा पूर्णता प्रक्रिया',
+    'Start a Booking': 'बुकिंग शुरू करें',
   },
   kn: {
     'How BharatGig Works': 'ಭಾರತಗಿಗ್ ಹೇಗೆ ಕಾರ್ಯನಿರ್ವಹಿಸುತ್ತದೆ',
@@ -576,13 +1053,26 @@ const PHRASE_DICTIONARIES: Record<SupportedLanguage, Record<string, string>> = {
     'Society Operations': 'ಸಂಘದ ಕಾರ್ಯಾಚರಣೆಗಳು',
     'State Apex': 'ರಾಜ್ಯ ಅಪೆಕ್ಸ್',
     'Federation Apex': 'ಒಕ್ಕೂಟದ ಅಪೆಕ್ಸ್',
+    'Super Admin': 'ಮುಖ್ಯ ನಿರ್ವಾಹಕ',
     'Enter Portal': 'ಪೋರ್ಟಲ್ ಪ್ರವೇಶಿಸಿ',
     'Fair Wage Band': 'ನ್ಯಾಯಯುತ ಕೂಲಿ ದರ',
     'Book': 'ಬುಕ್ ಮಾಡಿ',
+    'Book This Trade': 'ಈ ಸೇವೆ ಬುಕ್ ಮಾಡಿ',
+    'Electrician': 'ಎಲೆಕ್ಟ್ರಿಷಿಯನ್',
+    'Plumber': 'ಪ್ಲಂಬರ್',
+    'Deep Cleaner': 'ಡೀಪ್ ಕ್ಲೀನರ್',
+    'Elder & Patient Caregiver': 'ಹಿರಿಯರು ಮತ್ತು ರೋಗಿಗಳ ಆರೈಕೆದಾರರು',
     'Certified Electrician': 'ಪ್ರಮಾಣೀಕೃತ ಎಲೆಕ್ಟ್ರಿಷಿಯನ್',
     'Master Plumber': 'ಮಾಸ್ಟರ್ ಪ್ಲಂಬರ್',
     'Sanitation & Deep Cleaning': 'ನೈರ್ಮಲ್ಯ ಮತ್ತು ಆಳವಾದ ಶುಚಿಗೊಳಿಸುವಿಕೆ',
     'Elderly & Nursing Caregiver': 'ಹಿರಿಯರು ಮತ್ತು ನರ್ಸಿಂಗ್ ಆರೈಕೆದಾರರು',
+    'Explore Certified Guild Services': 'ಪ್ರಮಾಣೀಕೃತ ಗಿಲ್ಡ್ ಸೇವೆಗಳನ್ನು ನೋಡಿ',
+    'Cooperative Trade Catalog': 'ಸಹಕಾರಿ ಸೇವಾ ಪಟ್ಟಿ',
+    'Typical Duration': 'ಅಂದಾಜು ಅವಧಿ',
+    'certified completion': 'ಪ್ರಮಾಣೀಕೃತ ಪೂರ್ಣಗೊಳಿಸುವಿಕೆ',
+    '0% Commission • 100% Direct Payout': '0% ಕಮಿಷನ್ • 100% ನೇರ ಪಾವತಿ',
+    'Active Artisans': 'ಸಕ್ರಿಯ ಕುಶಲಕರ್ಮಿಗಳು',
+    'Request Emergency Dispatch': 'ತುರ್ತು ನಿಯೋಜನೆ ವಿನಂತಿಸಿ',
     'Services': 'ಸೇವೆಗಳು',
     'Ecosystem': 'ಪರಿಸರ ವ್ಯವಸ್ಥೆ',
     'Portals': 'ಪೋರ್ಟಲ್‌ಗಳು',
@@ -591,6 +1081,64 @@ const PHRASE_DICTIONARIES: Record<SupportedLanguage, Record<string, string>> = {
     'Deep Cleaning': 'ಆಳವಾದ ಶುಚಿಗೊಳಿಸುವಿಕೆ',
     'Elder & Patient Care': 'ಹಿರಿಯರ ಆರೈಕೆ',
     'Emergency Dispatch': 'ತುರ್ತು ನಿಯೋಜನೆ',
+    'For Skilled Workers': 'ಕುಶಲಕರ್ಮಿಗಳಿಗೆ',
+    'For Cooperative Societies': 'ಸಹಕಾರ ಸಂಘಗಳಿಗೆ',
+    'How It Works': 'ಹೇಗೆ ಕಾರ್ಯನಿರ್ವಹಿಸುತ್ತದೆ',
+    'Cooperative Bylaws': 'ಸಹಕಾರಿ ನಿಯಮಗಳು',
+    'Role Switcher / Sign In': 'ಪಾತ್ರ ಬದಲಾಯಿಸಿ / ಸೈನ್ ಇನ್',
+    'Role Switcher': 'ಪಾತ್ರ ಬದಲಾಯಿಸಿ',
+    'Cooperative Verified Session': 'ಪರಿಶೀಲಿತ ಸಹಕಾರಿ ಅಧಿವೇಶನ',
+    'Cooperative Portal': 'ಸಹಕಾರಿ ಪೋರ್ಟಲ್',
+    'Navigation': 'ನ್ಯಾವಿಗೇಷನ್',
+    'Sahayak AI': 'ಸಹಾಯಕ್ AI',
+    'Sahayak AI Matcher': 'ಸಹಾಯಕ್ AI ಮ್ಯಾಚರ್',
+    'Switch Role / Portal': 'ಪಾತ್ರ / ಪೋರ್ಟಲ್ ಬದಲಾಯಿಸಿ',
+    'Public Home': 'ಸಾರ್ವಜನಿಕ ಮುಖಪುಟ',
+    'Overview': 'ಅವಲೋಕನ',
+    'Explore & Book': 'ಹುಡುಕಿ ಮತ್ತು ಬುಕ್ ಮಾಡಿ',
+    'My Bookings': 'ನನ್ನ ಬುಕಿಂಗ್‌ಗಳು',
+    'Invoices & Receipts': 'ರಶೀದಿಗಳು ಮತ್ತು ಪಾವತಿ',
+    'Support & Help': 'ಸಹಾಯ ಮತ್ತು ಬೆಂಬಲ',
+    'Artisan Hub': 'ಕುಶಲಕರ್ಮಿ ಕೇಂದ್ರ',
+    'Available Jobs': 'ಲಭ್ಯವಿರುವ ಕೆಲಸಗಳು',
+    'Earnings & Payouts': 'ಗಳಿಕೆ ಮತ್ತು ಪಾವತಿ',
+    'Welfare Schemes': 'ಕಲ್ಯಾಣ ಯೋಜನೆಗಳು',
+    'KYC & Profile': 'ಕೆವೈಸಿ ಮತ್ತು ಪ್ರೊಫೈಲ್',
+    'Branch Dashboard': 'ಶಾಖೆಯ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್',
+    'Artisans & Guild': 'ಕುಶಲಕರ್ಮಿಗಳು ಮತ್ತು ಗಿಲ್ಡ್',
+    'Dispute Desk': 'ವಿವಾದ ಪರಿಹಾರ ಡೆಸ್ಕ್',
+    'AI Demand Forecast': 'AI ಬೇಡಿಕೆ ಮುನ್ಸೂಚನೆ',
+    'Welfare & Fund': 'ಕಲ್ಯಾಣ ಮತ್ತು ನಿಧಿ',
+    'Apex Governance': 'ಶಿಖರ ಆಡಳಿತ',
+    'KYC Verification': 'ಕೆವೈಸಿ ಪರಿಶೀಲನೆ',
+    'Member Societies': 'ಸದಸ್ಯ ಸಂಘಗಳು',
+    'State Analytics': 'ರಾಜ್ಯ ವಿಶ್ಲೇಷಣೆ',
+    'Platform Matrix': 'ಪ್ಲಾಟ್‌ಫಾರ್ಮ್ ಮ್ಯಾಟ್ರಿಕ್ಸ್',
+    'Federation Registry': 'ಒಕ್ಕೂಟದ ನೋಂದಣಿ',
+    'System Logs & RLS': 'ಸಿಸ್ಟಮ್ ಲಾಗ್‌ಗಳು ಮತ್ತು RLS',
+    'Household Member': 'ಗ್ರಾಹಕ ಸದಸ್ಯ',
+    'Guild Artisan': 'ಶ್ರೇಣಿ ಕುಶಲಕರ್ಮಿ',
+    'Society Admin': 'ಸಂಘದ ಆಡಳಿತಾಧಿಕಾರಿ',
+    'PENDING': 'ಬಾಕಿ ಇದೆ',
+    'UNDER REVIEW': 'ಪರಿಶೀಲನೆಯಲ್ಲಿದೆ',
+    'IN REVIEW': 'ಪರಿಶೀಲನೆಯಲ್ಲಿದೆ',
+    'IN PROGRESS': 'ಪ್ರಗತಿಯಲ್ಲಿದೆ',
+    'COMPLETED': 'ಪೂರ್ಣಗೊಂಡಿದೆ',
+    'RESOLVED': 'ಪರಿಹರಿಸಲಾಗಿದೆ',
+    'VERIFIED': 'ಪರಿಶೀಲಿಸಲಾಗಿದೆ',
+    'REJECTED': 'ತಿರಸ್ಕರಿಸಲಾಗಿದೆ',
+    'MATCHED': 'ಹೊಂದಾಣಿಕೆಯಾಗಿದೆ',
+    'ACCEPTED': 'ಸ್ವೀಕರಿಸಲಾಗಿದೆ',
+    'ASSIGNED': 'ನಿಯೋಜಿಸಲಾಗಿದೆ',
+    'CANCELLED': 'ರದ್ದುಗೊಂಡಿದೆ',
+    'OPEN': 'ತೆರೆದಿದೆ',
+    'ESCALATED': 'ಮೇಲ್ಮಟ್ಟಕ್ಕೆ ಕಳುಹಿಸಲಾಗಿದೆ',
+    'DISPUTED': 'ವಿವಾದಿತ',
+    'ONLINE': 'ಆನ್‌ಲೈನ್',
+    'OFFLINE': 'ಆಫ್‌ಲೈನ್',
+    'ACTIVE': 'ಸಕ್ರಿಯ',
+    'ENROLLED': 'ನೋಂದಾಯಿತ',
+    'ELIGIBLE': 'ಅರ್ಹ',
     'Household Service Hub': 'ಗೃಹ ಸೇವಾ ಕೇಂದ್ರ',
     'My Service Bookings': 'ನನ್ನ ಸೇವಾ ಬುಕಿಂಗ್‌ಗಳು',
     'Active Dispatches': 'ಸಕ್ರಿಯ ನಿಯೋಜನೆಗಳು',
@@ -604,6 +1152,7 @@ const PHRASE_DICTIONARIES: Record<SupportedLanguage, Record<string, string>> = {
     'Amount': 'ಮೊತ್ತ',
     'Status': 'ಸ್ಥಿತಿ',
     'Actions': 'ಕ್ರಮಗಳು',
+    'All Bookings': 'ಎಲ್ಲಾ ಬುಕಿಂಗ್‌ಗಳು',
     'Book New Service': 'ಹೊಸ ಸೇವೆ ಬುಕ್ ಮಾಡಿ',
     'Live GPS Radar Active': 'ಲೈವ್ ಜಿಪಿಎಸ್ ರಾಡಾರ್ ಸಕ್ರಿಯ',
     'Estimated Arrival': 'ಅಂದಾಜು ಆಗಮನ',
@@ -615,6 +1164,24 @@ const PHRASE_DICTIONARIES: Record<SupportedLanguage, Record<string, string>> = {
     'Call Artisan': 'ಕರೆ ಮಾಡಿ',
     'Message': 'ಸಂದೇಶ',
     'Pay with Razorpay': 'ರೇಜರ್‌ಪೇ ಮೂಲಕ ಪಾವತಿಸಿ',
+    'Search records...': 'ದಾಖಲೆಗಳನ್ನು ಹುಡುಕಿ...',
+    'No records found': 'ಯಾವುದೇ ದಾಖಲೆಗಳು ಕಂಡುಬಂದಿಲ್ಲ',
+    'There are no items matching your criteria.': 'ನಿಮ್ಮ ಮಾನದಂಡಗಳಿಗೆ ಹೊಂದುವ ಯಾವುದೇ ಐಟಂಗಳಿಲ್ಲ.',
+    'Previous page': 'ಹಿಂದಿನ ಪುಟ',
+    'Next page': 'ಮುಂದಿನ ಪುಟ',
+    'Social Security & Insurance': 'ಸಾಮಾಜಿಕ ಭದ್ರತೆ ಮತ್ತು ವಿಮೆ',
+    '100% Wage Protection': '100% ವೇತನ ರಕ್ಷಣೆ',
+    'Govt NSQF Certified': 'ಸರ್ಕಾರಿ NSQF ಪ್ರಮಾಣೀಕೃತ',
+    'About BharatGig': 'ಭಾರತಗಿಗ್ ಬಗ್ಗೆ',
+    'Cooperative Role & Access Portal': 'ಸಹಕಾರಿ ಪಾತ್ರ ಮತ್ತು ಪ್ರವೇಶ ಪೋರ್ಟಲ್',
+    'Sign In & Demo Access': 'ಸೈನ್ ಇನ್ ಮತ್ತು ಡೆಮೊ ಪ್ರವೇಶ',
+    'New Registration': 'ಹೊಸ ನೋಂದಣಿ',
+    'Select Your Role': 'ನಿಮ್ಮ ಪಾತ್ರವನ್ನು ಆಯ್ಕೆಮಾಡಿ',
+    'Mobile Number': 'ಮೊಬೈಲ್ ಸಂಖ್ಯೆ',
+    'Send Verification OTP': 'ಪರಿಶೀಲನಾ OTP ಕಳುಹಿಸಿ',
+    'Verify OTP & Enter Portal': 'OTP ಪರಿಶೀಲಿಸಿ ಮತ್ತು ಪ್ರವೇಶಿಸಿ',
+    'Full Name': 'ಪೂರ್ಣ ಹೆಸರು',
+    'Complete Registration & Enter': 'ನೋಂದಣಿ ಪೂರ್ಣಗೊಳಿಸಿ',
   },
   ta: {
     'How BharatGig Works': 'பாரத்கிக் எப்படி செயல்படுகிறது',
@@ -632,16 +1199,80 @@ const PHRASE_DICTIONARIES: Record<SupportedLanguage, Record<string, string>> = {
     'Society Operations': 'சங்க நடவடிக்கைகள்',
     'State Apex': 'மாநில தலைமை',
     'Federation Apex': 'கூட்டமைப்பு தலைமை',
+    'Super Admin': 'தலைமை நிர்வாகி',
     'Enter Portal': 'உள்நுழைக',
     'Fair Wage Band': 'நியாயமான ஊதிய வரம்பு',
     'Book': 'முன்பதிவு',
+    'Book This Trade': 'இந்த சேவையை முன்பதிவு செய்க',
+    'Electrician': 'எலக்ட்ரீஷியன்',
+    'Plumber': 'பிளம்பர்',
+    'Deep Cleaner': 'ஆழமான துப்புரவு',
+    'Elder & Patient Caregiver': 'முதியோர் மற்றும் நோயாளி பராமரிப்பாளர்',
     'Certified Electrician': 'சான்றளிக்கப்பட்ட எலக்ட்ரீஷியன்',
     'Master Plumber': 'முதன்மை பிளம்பர்',
     'Sanitation & Deep Cleaning': 'துப்புரவு & ஆழமான சுத்தம்',
     'Elderly & Nursing Caregiver': 'முதியோர் பராமரிப்பாளர்',
+    'Explore Certified Guild Services': 'சான்றளிக்கப்பட்ட சேவைகளை ஆராய்க',
+    'Cooperative Trade Catalog': 'கூட்டுறவு சேவை பட்டியல்',
+    '0% Commission • 100% Direct Payout': '0% கமிஷன் • 100% நேரடி ஊதியம்',
+    'Active Artisans': 'செயலில் உள்ள கலைஞர்கள்',
+    'Request Emergency Dispatch': 'அவசர சேவையைக் கோருக',
     'Services': 'சேவைகள்',
     'Ecosystem': 'சூழல்',
     'Portals': 'தளங்கள்',
+    'Role Switcher': 'பயனர் பங்கு மாற்று',
+    'Cooperative Verified Session': 'பாதுகாப்பான கூட்டுறவு அமர்வு',
+    'Cooperative Portal': 'கூட்டுறவு போர்ட்டல்',
+    'Navigation': 'வழிசெலுத்தல்',
+    'Sahayak AI': 'சஹாயக் AI',
+    'Sahayak AI Matcher': 'சஹாயக் AI மேட்சர்',
+    'Switch Role / Portal': 'பங்கு / போர்ட்டல் மாற்று',
+    'Public Home': 'பொது முகப்பு',
+    'Overview': 'மேலோட்டம்',
+    'Explore & Book': 'தேடி முன்பதிவு செய்க',
+    'My Bookings': 'என் முன்பதிவுகள்',
+    'Invoices & Receipts': 'ரசீதுகள் & கட்டணங்கள்',
+    'Support & Help': 'உதவி & ஆதரவு',
+    'Artisan Hub': 'தொழிலாளர் மையம்',
+    'Available Jobs': 'கிடைக்கும் பணிகள்',
+    'Earnings & Payouts': 'வருமானம் & ஊதியம்',
+    'Welfare Schemes': 'நலன்புரி திட்டங்கள்',
+    'KYC & Profile': 'KYC & சுயவிவரம்',
+    'Branch Dashboard': 'கிளை டாஷ்போர்டு',
+    'Artisans & Guild': 'தொழிலாளர்கள் & சங்கம்',
+    'Dispute Desk': 'புகார் தீர்வு மையம்',
+    'AI Demand Forecast': 'AI தேவை கணிப்பு',
+    'Welfare & Fund': 'நலன் & நிதி',
+    'Apex Governance': 'மாநில ஆளுகை',
+    'KYC Verification': 'KYC சரிபார்ப்பு',
+    'Member Societies': 'உறுப்பினர் சங்கங்கள்',
+    'State Analytics': 'மாநில பகுப்பாய்வு',
+    'Platform Matrix': 'தள நிலை',
+    'Federation Registry': 'கூட்டமைப்பு பதிவேடு',
+    'System Logs & RLS': 'கணினி பதிவுகள் & RLS',
+    'Household Member': 'வீட்டு உரிமையாளர்',
+    'Guild Artisan': 'கூட்டுறவு கலைஞர்',
+    'Society Admin': 'சங்க நிர்வாகி',
+    'PENDING': 'நிலுவையில்',
+    'UNDER REVIEW': 'பரிசீலனையில்',
+    'IN REVIEW': 'பரிசீலனையில்',
+    'IN PROGRESS': 'நடைபெறுகிறது',
+    'COMPLETED': 'முடிந்தது',
+    'RESOLVED': 'தீர்க்கப்பட்டது',
+    'VERIFIED': 'சரிபார்க்கப்பட்டது',
+    'REJECTED': 'நிராகரிக்கப்பட்டது',
+    'MATCHED': 'பொருந்தியது',
+    'ACCEPTED': 'ஏற்கப்பட்டது',
+    'ASSIGNED': 'ஒதுக்கப்பட்டது',
+    'CANCELLED': 'ரத்து செய்யப்பட்டது',
+    'OPEN': 'திறந்துள்ளது',
+    'ESCALATED': 'மேல்முறையீடு',
+    'DISPUTED': 'சர்ச்சையில்',
+    'ONLINE': 'ஆன்லைன்',
+    'OFFLINE': 'ஆஃப்லைன்',
+    'ACTIVE': 'செயலில்',
+    'ENROLLED': 'பதிவு செய்யப்பட்டது',
+    'ELIGIBLE': 'தகுதியுடையவர்',
     'Live GPS Tracking': 'நேரலை ஜிபிஎஸ் கண்காணிப்பு',
     'Track GPS': 'ஜிபிஎஸ் கண்காணிக்க',
     'Invoice': 'விலைப்பட்டியல்',
@@ -653,6 +1284,23 @@ const PHRASE_DICTIONARIES: Record<SupportedLanguage, Record<string, string>> = {
     'Completed': 'முடிந்தது',
     'Call Artisan': 'தொலைபேசி அழைப்பு',
     'Pay with Razorpay': 'ரேஸர்பே மூலம் செலுத்துக',
+    'Search records...': 'பதிவுகளைத் தேடு...',
+    'No records found': 'பதிவுகள் இல்லை',
+    'There are no items matching your criteria.': 'உங்கள் தேடலுக்கு பொருந்தும் தகவல்கள் இல்லை.',
+    'Previous page': 'முந்தைய பக்கம்',
+    'Next page': 'அடுத்த பக்கம்',
+    'Social Security & Insurance': 'சமூக பாதுகாப்பு & காப்பீடு',
+    '100% Wage Protection': '100% ஊதிய பாதுகாப்பு',
+    'Govt NSQF Certified': 'அரசு NSQF சான்றிதழ்',
+    'About BharatGig': 'பாரத்கிக் பற்றி',
+    'Cooperative Role & Access Portal': 'கூட்டுறவு பங்கு & அணுகல் போர்ட்டல்',
+    'Sign In & Demo Access': 'உள்நுழைவு & டெமோ அணுகல்',
+    'New Registration': 'புதிய பதிவு',
+    'Mobile Number': 'மொபைல் எண்',
+    'Send Verification OTP': 'சரிபார்ப்பு OTP அனுப்புக',
+    'Verify OTP & Enter Portal': 'OTP சரிபார்த்து உள்நுழைக',
+    'Full Name': 'முழுப் பெயர்',
+    'Complete Registration & Enter': 'பதிவை முடித்து உள்நுழைக',
   },
   te: {
     'How BharatGig Works': 'భారత్‌గిగ్ ఎలా పనిచేస్తుంది',
@@ -660,17 +1308,86 @@ const PHRASE_DICTIONARIES: Record<SupportedLanguage, Record<string, string>> = {
     'Direct Dispatch & Work Completion': 'ప్రత్యక్ష కేటాయింపు & పని పూర్తి',
     '100% Direct Payout & Welfare': '100% ప్రత్యక్ష చెల్లింపు & సంక్షేమం',
     'Platform Hierarchy & Role Desks': 'ప్లాట్‌ఫారమ్ సోపానక్రమం & పోర్టల్స్',
+    'Access Dedicated Portals': 'ప్రత్యేక పోర్టల్స్‌ను యాక్సెస్ చేయండి',
     'Household Portal': 'గృహ పోర్టల్',
     'Customer Hub': 'కస్టమర్ హబ్',
     'Artisan Portal': 'కార్మిక పోర్టల్',
     'Worker Desk': 'కార్మికుల డెస్క్',
+    'Cooperative Branch': 'సహకార శాఖ',
+    'Society Operations': 'సంఘం కార్యకలాపాలు',
+    'State Apex': 'రాష్ట్ర అపెక్స్',
+    'Federation Apex': 'సమాఖ్య అపెక్స్',
+    'Super Admin': 'సూపర్ అడ్మిన్',
     'Enter Portal': 'పోర్టల్ ప్రవేశించండి',
     'Fair Wage Band': 'సరైన వేతన శ్రేణి',
     'Book': 'బుక్ చేయండి',
+    'Book This Trade': 'ఈ సేవ బుక్ చేయండి',
+    'Electrician': 'ఎలక్ట్రీషియన్',
+    'Plumber': 'ప్లంబర్',
+    'Deep Cleaner': 'డీప్ క్లీనర్',
+    'Elder & Patient Caregiver': 'వృద్ధులు & రోగుల సంరక్షకుడు',
     'Certified Electrician': 'సర్టిఫైడ్ ఎలక్ట్రీషియన్',
     'Master Plumber': 'మాస్టర్ ప్లంబర్',
     'Sanitation & Deep Cleaning': 'పారిశుధ్యం & డీప్ క్లీనింగ్',
     'Elderly & Nursing Caregiver': 'వృద్ధుల సంరక్షకుడు',
+    'Explore Certified Guild Services': 'ధృవీకరించిన గిల్డ్ సేవలను అన్వేషించండి',
+    'Cooperative Trade Catalog': 'సహకార సేవల జాబితా',
+    '0% Commission • 100% Direct Payout': '0% కమీషన్ • 100% ప్రత్యక్ష చెల్లింపు',
+    'Active Artisans': 'క్రియాశీల కళాకారులు',
+    'Request Emergency Dispatch': 'అత్యవసర సేవ కోరండి',
+    'Role Switcher': 'పాత్ర మార్చండి',
+    'Cooperative Verified Session': 'సురక్షిత సహకార సెషన్',
+    'Cooperative Portal': 'సహకార పోర్టల్',
+    'Navigation': 'నావిగేషన్',
+    'Sahayak AI': 'సహాయక్ AI',
+    'Sahayak AI Matcher': 'సహాయక్ AI మాచర్',
+    'Switch Role / Portal': 'పాత్ర / పోర్టల్ మార్చండి',
+    'Public Home': 'పబ్లిక్ హోమ్',
+    'Overview': 'అవలోకనం',
+    'Explore & Book': 'అన్వేషించి బుక్ చేయండి',
+    'My Bookings': 'నా బుకింగ్‌లు',
+    'Invoices & Receipts': 'బిల్లులు & రసీదులు',
+    'Support & Help': 'సహాయం & మద్దతు',
+    'Artisan Hub': 'కార్మిక కేంద్రం',
+    'Available Jobs': 'అందుబాటులో ఉన్న పనులు',
+    'Earnings & Payouts': 'సంపాదన & చెల్లింపులు',
+    'Welfare Schemes': 'సంక్షేమ పథకాలు',
+    'KYC & Profile': 'KYC & ప్రొఫైల్',
+    'Branch Dashboard': 'బ్రాంచ్ డాష్‌బోర్డ్',
+    'Artisans & Guild': 'కళాకారులు & గిల్డ్',
+    'Dispute Desk': 'వివాద పరిష్కార డెస్క్',
+    'AI Demand Forecast': 'AI డిమాండ్ అంచనా',
+    'Welfare & Fund': 'సంక్షేమం & నిధి',
+    'Apex Governance': 'అపెక్స్ పాలన',
+    'KYC Verification': 'KYC ధృవీకరణ',
+    'Member Societies': 'సభ్య సంఘాలు',
+    'State Analytics': 'రాష్ట్ర విశ్లేషణ',
+    'Platform Matrix': 'ప్లాట్‌ఫారమ్ మాతృక',
+    'Federation Registry': 'సమాఖ్య రిజిస్ట్రీ',
+    'System Logs & RLS': 'సిస్టమ్ లాగ్‌లు & RLS',
+    'Household Member': 'గృహ యజమాని',
+    'Guild Artisan': 'నైపుణ్య కళాకారుడు',
+    'Society Admin': 'సంఘం అడ్మిన్',
+    'PENDING': 'పెండింగ్‌లో ఉంది',
+    'UNDER REVIEW': 'సమీక్షలో ఉంది',
+    'IN REVIEW': 'సమీక్షలో ఉంది',
+    'IN PROGRESS': 'పురోగతిలో ఉంది',
+    'COMPLETED': 'పూర్తయింది',
+    'RESOLVED': 'పరిష్కరించబడింది',
+    'VERIFIED': 'ధృవీకరించబడింది',
+    'REJECTED': 'తిరస్కరించబడింది',
+    'MATCHED': 'సరిపోలింది',
+    'ACCEPTED': 'అంగీకరించబడింది',
+    'ASSIGNED': 'కేటాయించబడింది',
+    'CANCELLED': 'రద్దు చేయబడింది',
+    'OPEN': 'తెరిచి ఉంది',
+    'ESCALATED': 'పైస్థాయికి పంపబడింది',
+    'DISPUTED': 'వివాదాస్పదం',
+    'ONLINE': 'ఆన్‌లైన్',
+    'OFFLINE': 'ఆఫ్‌లైన్',
+    'ACTIVE': 'క్రియాశీలం',
+    'ENROLLED': 'నమోదైంది',
+    'ELIGIBLE': 'అర్హులు',
     'Live GPS Tracking': 'లైవ్ జీపీఎస్ ట్రాకింగ్',
     'Track GPS': 'జీపీఎస్ ట్రాక్ చేయండి',
     'Invoice': 'రసీదు',
@@ -682,6 +1399,23 @@ const PHRASE_DICTIONARIES: Record<SupportedLanguage, Record<string, string>> = {
     'Completed': 'పూర్తయింది',
     'Call Artisan': 'కాల్ చేయండి',
     'Pay with Razorpay': 'రేజర్‌పేతో చెల్లించండి',
+    'Search records...': 'రికార్డులను శోధించండి...',
+    'No records found': 'రికార్డులు కనుగొనబడలేదు',
+    'There are no items matching your criteria.': 'మీ ప్రమాణాలకు సరిపోలే అంశాలు లేవు.',
+    'Previous page': 'మునుపటి పేజీ',
+    'Next page': 'తదుపరి పేజీ',
+    'Social Security & Insurance': 'సామాజిక భద్రత & బీమా',
+    '100% Wage Protection': '100% వేతన రక్షణ',
+    'Govt NSQF Certified': 'ప్రభుత్వ NSQF ధృవీకరణ',
+    'About BharatGig': 'భారత్‌గిగ్ గురించి',
+    'Cooperative Role & Access Portal': 'సహకార పాత్ర & ప్రవేశ పోర్టల్',
+    'Sign In & Demo Access': 'సైన్ ఇన్ & డెమో యాక్సెస్',
+    'New Registration': 'కొత్త నమోదు',
+    'Mobile Number': 'మొబైల్ నంబర్',
+    'Send Verification OTP': 'ధృవీకరణ OTP పంపండి',
+    'Verify OTP & Enter Portal': 'OTP ధృవీకరించి ప్రవేశించండి',
+    'Full Name': 'పూర్తి పేరు',
+    'Complete Registration & Enter': 'నమోదు పూర్తి చేసి ప్రవేశించండి',
   },
   mr: {
     'How BharatGig Works': 'भारतगिग कसे कार्य करते',
@@ -696,6 +1430,11 @@ const PHRASE_DICTIONARIES: Record<SupportedLanguage, Record<string, string>> = {
     'Enter Portal': 'पोर्टल उघडा',
     'Fair Wage Band': 'योग्य वेतन श्रेणी',
     'Book': 'बुक करा',
+    'Book This Trade': 'ही सेवा बुक करा',
+    'Electrician': 'इलेक्ट्रिशियन',
+    'Plumber': 'प्लंबर',
+    'Deep Cleaner': 'डीप क्लीनर',
+    'Elder & Patient Caregiver': 'वृद्ध आणि रुग्ण काळजीवाहक',
     'Certified Electrician': 'प्रमाणित इलेक्ट्रिशियन',
     'Master Plumber': 'मास्टर प्लंबर',
     'Sanitation & Deep Cleaning': 'स्वच्छता आणि डीप क्लीनिंग',
@@ -711,6 +1450,15 @@ const PHRASE_DICTIONARIES: Record<SupportedLanguage, Record<string, string>> = {
     'Completed': 'पूर्ण झाले',
     'Call Artisan': 'कॉल करा',
     'Pay with Razorpay': 'रेझरपेने पैसे द्या',
+    'PENDING': 'प्रलंबित',
+    'UNDER REVIEW': 'पुनरावलोकनाधीन',
+    'IN PROGRESS': 'काम सुरू आहे',
+    'COMPLETED': 'पूर्ण झाले',
+    'RESOLVED': 'निराकरण झाले',
+    'VERIFIED': 'सत्यापित',
+    'REJECTED': 'नाकारले',
+    'Search records...': 'नोंदी शोधा...',
+    'No records found': 'नोंदी आढळल्या नाहीत',
   },
   bn: {
     'How BharatGig Works': 'ভারতগিগ কীভাবে কাজ করে',
@@ -725,6 +1473,11 @@ const PHRASE_DICTIONARIES: Record<SupportedLanguage, Record<string, string>> = {
     'Enter Portal': 'প্রবেশ করুন',
     'Fair Wage Band': 'ন্যায্য মজুরি বন্ধনী',
     'Book': 'বুক করুন',
+    'Book This Trade': 'এই পরিষেবা বুক করুন',
+    'Electrician': 'ইলেকট্রিশিয়ান',
+    'Plumber': 'প্লাম্বার',
+    'Deep Cleaner': 'ডিপ ক্লিনার',
+    'Elder & Patient Caregiver': 'বয়স্ক ও রোগী সেবাকারী',
     'Certified Electrician': 'প্রত্যয়িত ইলেকট্রিশিয়ান',
     'Master Plumber': 'মাস্টার প্লাম্বার',
     'Sanitation & Deep Cleaning': 'পরিচ্ছন্নতা ও গভীর পরিষ্কার',
@@ -740,6 +1493,15 @@ const PHRASE_DICTIONARIES: Record<SupportedLanguage, Record<string, string>> = {
     'Completed': 'সম্পন্ন',
     'Call Artisan': 'কল করুন',
     'Pay with Razorpay': 'রেজারপে দিয়ে দিন',
+    'PENDING': 'মুলতুবি',
+    'UNDER REVIEW': 'পর্যালোচনাধীন',
+    'IN PROGRESS': 'চলমান',
+    'COMPLETED': 'সম্পন্ন',
+    'RESOLVED': 'সমাধান হয়েছে',
+    'VERIFIED': 'যাচাইকৃত',
+    'REJECTED': 'প্রত্যাখ্যাত',
+    'Search records...': 'নথি খুঁজুন...',
+    'No records found': 'কোনো তথ্য পাওয়া যায়নি',
   },
   gu: {
     'How BharatGig Works': 'ભારતગીગ કેવી રીતે કાર્ય કરે છે',
@@ -754,6 +1516,11 @@ const PHRASE_DICTIONARIES: Record<SupportedLanguage, Record<string, string>> = {
     'Enter Portal': 'દાખલ થાઓ',
     'Fair Wage Band': 'યોગ્ય વેતન શ્રેણી',
     'Book': 'બુક કરો',
+    'Book This Trade': 'આ સેવા બુક કરો',
+    'Electrician': 'ઇલેક્ટ્રિશિયન',
+    'Plumber': 'પ્લમ્બર',
+    'Deep Cleaner': 'ડીપ ક્લીનર',
+    'Elder & Patient Caregiver': 'વડીલ અને દર્દી સંભાળ રાખનાર',
     'Certified Electrician': 'પ્રમાણિત ઇલેક્ટ્રિશિયન',
     'Master Plumber': 'માસ્ટર પ્લમ્બર',
     'Sanitation & Deep Cleaning': 'સ્વચ્છતા અને ડીપ ક્લિનિંગ',
@@ -769,8 +1536,135 @@ const PHRASE_DICTIONARIES: Record<SupportedLanguage, Record<string, string>> = {
     'Completed': 'પૂર્ણ થયું',
     'Call Artisan': 'કોલ કરો',
     'Pay with Razorpay': 'રેઝરપેથી ચૂકવો',
+    'PENDING': 'બાકી',
+    'UNDER REVIEW': 'સમીક્ષા હેઠળ',
+    'IN PROGRESS': 'કામ ચાલુ છે',
+    'COMPLETED': 'પૂર્ણ થયું',
+    'RESOLVED': 'નિવારણ થયું',
+    'VERIFIED': 'ચકાસાયેલ',
+    'REJECTED': 'નામંજૂર',
+    'Search records...': 'રેકોર્ડ શોધો...',
+    'No records found': 'કોઈ રેકોર્ડ મળ્યા નથી',
   },
 };
+
+const originalTextMap = new WeakMap<Text, string>();
+const originalPlaceholderMap = new WeakMap<Element, string>();
+const originalAriaLabelMap = new WeakMap<Element, string>();
+
+function escapeRegExp(value: string): string {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+// Precompute translation value sets per language so React t() output is never
+// mistaken for English source text when mounting/navigating in non-English locales.
+const TRANSLATION_VALUES_BY_LANG: Record<SupportedLanguage, Set<string>> = {
+  en: new Set<string>(),
+  hi: new Set<string>(),
+  kn: new Set<string>(),
+  ta: new Set<string>(),
+  te: new Set<string>(),
+  mr: new Set<string>(),
+  bn: new Set<string>(),
+  gu: new Set<string>(),
+};
+
+const PHRASE_VALUES_BY_LANG: Record<SupportedLanguage, Set<string>> = {
+  en: new Set<string>(),
+  hi: new Set<string>(),
+  kn: new Set<string>(),
+  ta: new Set<string>(),
+  te: new Set<string>(),
+  mr: new Set<string>(),
+  bn: new Set<string>(),
+  gu: new Set<string>(),
+};
+
+const MULTI_WORD_REGEX_BY_LANG: Partial<Record<SupportedLanguage, RegExp>> = {};
+
+for (const info of SUPPORTED_LANGUAGES) {
+  const code = info.code;
+  if (code === 'en') continue;
+
+  const tDict = TRANSLATIONS[code];
+  const enDict = TRANSLATIONS.en;
+  for (const [key, val] of Object.entries(tDict)) {
+    if (val && val !== enDict[key]) {
+      TRANSLATION_VALUES_BY_LANG[code].add(val.trim());
+    }
+  }
+
+  const pDict = PHRASE_DICTIONARIES[code];
+  const multiWordKeys: string[] = [];
+  for (const [enPhrase, localized] of Object.entries(pDict)) {
+    if (localized && localized !== enPhrase) {
+      PHRASE_VALUES_BY_LANG[code].add(localized.trim());
+    }
+    if (enPhrase.includes(' ') && enPhrase.length >= 6) {
+      multiWordKeys.push(enPhrase);
+    }
+  }
+
+  if (multiWordKeys.length > 0) {
+    multiWordKeys.sort((a, b) => b.length - a.length);
+    const alternation = multiWordKeys.map(escapeRegExp).join('|');
+    MULTI_WORD_REGEX_BY_LANG[code] = new RegExp(
+      `(^|[^A-Za-z0-9])(${alternation})(?=$|[^A-Za-z0-9])`,
+      'g'
+    );
+  }
+}
+
+function translatePhraseText(rawText: string, lang: SupportedLanguage): string {
+  if (lang === 'en') return rawText;
+  const dict = PHRASE_DICTIONARIES[lang];
+  if (!dict) return rawText;
+
+  const match = rawText.match(/^(\s*)([\s\S]*?)(\s*)$/);
+  if (!match) return rawText;
+  const leading = match[1];
+  const core = match[2];
+  const trailing = match[3];
+
+  if (!core) return rawText;
+
+  if (dict[core]) {
+    return `${leading}${dict[core]}${trailing}`;
+  }
+
+  if (core.endsWith(':')) {
+    const withoutColon = core.slice(0, -1).trim();
+    if (dict[withoutColon]) {
+      return `${leading}${dict[withoutColon]}:${trailing}`;
+    }
+  }
+
+  const multiWordRegex = MULTI_WORD_REGEX_BY_LANG[lang];
+  if (!multiWordRegex) return rawText;
+
+  multiWordRegex.lastIndex = 0;
+  const replaced = core.replace(multiWordRegex, (_full, prefix: string, phrase: string) => {
+    const localized = dict[phrase];
+    return localized ? `${prefix}${localized}` : `${prefix}${phrase}`;
+  });
+
+  return `${leading}${replaced}${trailing}`;
+}
+
+function isEligibleTextNode(node: Node): node is Text {
+  if (node.nodeType !== Node.TEXT_NODE) return false;
+  const parent = node.parentElement;
+  if (!parent) return false;
+  const tag = parent.tagName.toLowerCase();
+  if (['script', 'style', 'noscript', 'textarea', 'input', 'code', 'pre'].includes(tag)) {
+    return false;
+  }
+  if (parent.closest('[data-no-translate]')) {
+    return false;
+  }
+  const text = node.nodeValue?.trim();
+  return Boolean(text && text.length > 0);
+}
 
 interface LanguageContextType {
   language: SupportedLanguage;
@@ -786,7 +1680,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     try {
-      const saved = localStorage.getItem('bharatgig_language') as SupportedLanguage;
+      const saved = localStorage.getItem('bharatgig_language') as SupportedLanguage | null;
       if (saved && TRANSLATIONS[saved]) {
         setLanguageState(saved);
       }
@@ -812,82 +1706,162 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     return TRANSLATIONS.en[key] || key;
   };
 
-  // Live DOM Mutation and Text-Node Translation Engine
+  // Live DOM Mutation and Text/Attribute Translation Engine
   useEffect(() => {
     if (typeof window === 'undefined') return;
 
-    const dict = PHRASE_DICTIONARIES[language];
+    document.documentElement.lang = language;
+    let observer: MutationObserver | null = null;
+    let isApplying = false;
 
-    // Function to translate or revert a tree of nodes
-    const applyTranslation = (root: Node) => {
-      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
-        acceptNode: (node) => {
-          const parent = node.parentElement;
-          if (!parent) return NodeFilter.FILTER_REJECT;
-          const tag = parent.tagName.toLowerCase();
-          if (['script', 'style', 'noscript', 'textarea', 'input', 'code', 'pre'].includes(tag)) {
-            return NodeFilter.FILTER_REJECT;
-          }
-          if (parent.closest('[data-no-translate]')) {
-            return NodeFilter.FILTER_REJECT;
-          }
-          const text = node.nodeValue?.trim();
-          return text && text.length > 0 ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
-        },
-      });
+    const translateTextNode = (textNode: Text) => {
+      if (!isEligibleTextNode(textNode)) return;
+      const currentValue = textNode.nodeValue || '';
+      const trimmed = currentValue.trim();
 
-      let currentNode = walker.nextNode();
-      while (currentNode) {
-        const textNode = currentNode as Text;
-        const parent = textNode.parentElement;
-        if (parent) {
-          // Keep original text on the node if not yet stored
-          if ((textNode as any).__origText === undefined) {
-            (textNode as any).__origText = textNode.nodeValue || '';
-          }
+      if (language !== 'en' && TRANSLATION_VALUES_BY_LANG[language].has(trimmed)) {
+        // React already localized this node via t() in the active target locale.
+        return;
+      }
 
-          const originalText = (textNode as any).__origText;
-
-          if (language === 'en' || !dict) {
-            textNode.nodeValue = originalText;
-          } else {
-            const trimmed = originalText.trim();
-            if (dict[trimmed]) {
-              textNode.nodeValue = originalText.replace(trimmed, dict[trimmed]);
-            } else {
-              // Check if any known phrase matches a substring
-              let replaced = originalText;
-              for (const [enPhrase, localized] of Object.entries(dict)) {
-                if (enPhrase.length > 3 && replaced.includes(enPhrase)) {
-                  replaced = replaced.split(enPhrase).join(localized);
-                }
-              }
-              if (replaced !== originalText) {
-                textNode.nodeValue = replaced;
-              }
-            }
-          }
+      if (!originalTextMap.has(textNode)) {
+        // Never record an already-localized string from any non-English dictionary as English source.
+        const isKnownLocalized = SUPPORTED_LANGUAGES.some(
+          (info) =>
+            info.code !== 'en' &&
+            (TRANSLATION_VALUES_BY_LANG[info.code].has(trimmed) ||
+              PHRASE_VALUES_BY_LANG[info.code].has(trimmed))
+        );
+        if (isKnownLocalized && language !== 'en') {
+          return;
         }
-        currentNode = walker.nextNode();
+        originalTextMap.set(textNode, currentValue);
+      }
+
+      const originalText = originalTextMap.get(textNode);
+      if (originalText === undefined) return;
+
+      const targetText =
+        language === 'en' ? originalText : translatePhraseText(originalText, language);
+
+      if (textNode.nodeValue !== targetText) {
+        textNode.nodeValue = targetText;
       }
     };
 
-    // Apply immediately to existing document body
+    const translateAttribute = (
+      el: Element,
+      attr: 'placeholder' | 'aria-label',
+      store: WeakMap<Element, string>
+    ) => {
+      if (el.closest('[data-no-translate]')) return;
+      const current = el.getAttribute(attr);
+      if (!current) return;
+
+      if (!store.has(el)) {
+        const trimmed = current.trim();
+        const isKnownLocalized = SUPPORTED_LANGUAGES.some(
+          (info) => info.code !== 'en' && PHRASE_VALUES_BY_LANG[info.code].has(trimmed)
+        );
+        if (isKnownLocalized && language !== 'en') {
+          return;
+        }
+        store.set(el, current);
+      }
+
+      const originalAttr = store.get(el);
+      if (originalAttr === undefined) return;
+
+      const nextAttr =
+        language === 'en' ? originalAttr : translatePhraseText(originalAttr, language);
+
+      if (current !== nextAttr) {
+        el.setAttribute(attr, nextAttr);
+      }
+    };
+
+    const applyAttributes = (root: Node) => {
+      if (!(root instanceof Element)) return;
+      if (root.hasAttribute('placeholder')) {
+        translateAttribute(root, 'placeholder', originalPlaceholderMap);
+      }
+      if (root.hasAttribute('aria-label')) {
+        translateAttribute(root, 'aria-label', originalAriaLabelMap);
+      }
+      root.querySelectorAll('[placeholder], [aria-label]').forEach((el) => {
+        if (el.hasAttribute('placeholder')) {
+          translateAttribute(el, 'placeholder', originalPlaceholderMap);
+        }
+        if (el.hasAttribute('aria-label')) {
+          translateAttribute(el, 'aria-label', originalAriaLabelMap);
+        }
+      });
+    };
+
+    const applyTranslation = (root: Node) => {
+      isApplying = true;
+      try {
+        if (root.nodeType === Node.TEXT_NODE) {
+          translateTextNode(root as Text);
+        } else {
+          const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+            acceptNode: (node) =>
+              isEligibleTextNode(node) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT,
+          });
+          let currentNode = walker.nextNode();
+          while (currentNode) {
+            translateTextNode(currentNode as Text);
+            currentNode = walker.nextNode();
+          }
+          applyAttributes(root);
+        }
+        observer?.takeRecords();
+      } finally {
+        isApplying = false;
+      }
+    };
+
     applyTranslation(document.body);
 
-    // Observe changes so dynamically loaded routes & cards translate automatically
-    const observer = new MutationObserver((mutations) => {
+    observer = new MutationObserver((mutations) => {
+      if (isApplying) return;
       for (const mutation of mutations) {
+        if (mutation.type === 'characterData') {
+          const target = mutation.target;
+          if (isEligibleTextNode(target)) {
+            const current = target.nodeValue || '';
+            const trimmed = current.trim();
+            const existingOrig = originalTextMap.get(target);
+            const expectedTranslated =
+              existingOrig !== undefined ? translatePhraseText(existingOrig, language) : undefined;
+
+            if (language === 'en') {
+              originalTextMap.set(target, current);
+            } else if (
+              !TRANSLATION_VALUES_BY_LANG[language].has(trimmed) &&
+              current !== expectedTranslated
+            ) {
+              originalTextMap.set(target, current);
+              applyTranslation(target);
+            }
+          }
+          continue;
+        }
+
         for (const node of Array.from(mutation.addedNodes)) {
           applyTranslation(node);
         }
       }
     });
 
-    observer.observe(document.body, { childList: true, subtree: true });
+    observer.observe(document.body, {
+      childList: true,
+      subtree: true,
+      characterData: true,
+    });
 
     return () => {
-      observer.disconnect();
+      observer?.disconnect();
     };
   }, [language]);
 

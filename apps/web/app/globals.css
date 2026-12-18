@@ -118,14 +118,14 @@
     box-shadow: 0 0 0 3px rgba(14, 33, 80, 0.08);
   }
 
-  /* Eyebrows & Field Labels */
+  /* Eyebrows & Field Labels (WCAG AA >= 4.5:1 on light surfaces) */
   .label-style {
     font-family: 'Plus Jakarta Sans', sans-serif;
     font-size: 11px;
     font-weight: 800;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: #94A3B8;
+    color: #475569;
   }
 
   .eyebrow {
@@ -134,7 +134,7 @@
     font-weight: 800;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: #059669;
+    color: #047857;
   }
 
   /* Badges */
@@ -146,5 +146,56 @@
     font-size: 11px;
     font-weight: 700;
     padding: 3px 10px;
+  }
+}
+
+@keyframes bg-enter {
+  from {
+    opacity: var(--tw-enter-opacity, 1);
+    transform: scale(var(--tw-enter-scale, 1));
+  }
+}
+
+@layer utilities {
+  .animate-in {
+    animation-name: bg-enter;
+    animation-duration: var(--tw-enter-duration, 150ms);
+    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+    animation-fill-mode: both;
+  }
+
+  .fade-in {
+    --tw-enter-opacity: 0;
+  }
+
+  .zoom-in-95 {
+    --tw-enter-scale: 0.95;
+  }
+
+  .animate-in.duration-100 {
+    --tw-enter-duration: 100ms;
+  }
+
+  .animate-in.duration-150 {
+    --tw-enter-duration: 150ms;
+  }
+
+  .animate-in.duration-200 {
+    --tw-enter-duration: 200ms;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .animate-in {
+      animation: none;
+    }
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
   }
 }
